@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0e"><meta name="description" content="MAXIMUM Group's asset and project workspace"><title>MXM ONE</title><style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;650;700;750;800;850&display=swap');
+:root{color-scheme:dark;--bg:#090a0c;--surface:#131518;--raised:#191c21;--line:#282c32;--ink:#f3f5f8;--muted:#a9b0bc;--dim:#858e9c;--accent:#b5d1f0;--accent-bg:#243243;--radius:15px;--sidebar:224px;font:400 16px/1.5 Inter,Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit;color:inherit}button,summary,select{cursor:pointer}a{color:inherit;text-decoration:none}img{display:block;max-width:100%;object-fit:cover}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;letter-spacing:-.04em}h1{font-size:clamp(2rem,3.6vw,3.15rem);font-weight:750}h2{font-size:1.2rem;font-weight:700}h3{font-size:1rem;font-weight:650}p{color:var(--muted)}svg{flex:none}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}small,.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.eyebrow{color:var(--accent);font-size:.75rem;letter-spacing:.11em;font-weight:700;text-transform:uppercase}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}.panel{padding:21px}.btn,.icon-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid var(--line);background:var(--raised);border-radius:9px;color:var(--ink);min-height:40px;padding:0 13px;font-size:.875rem;font-weight:650;white-space:nowrap;transition:background .16s,border-color .16s}.btn:hover,.icon-btn:hover{background:#232935;border-color:#414853}.icon-btn{width:41px;padding:0}.primary{background:#c4dbf3;color:#111a25;border-color:#c4dbf3}.primary:hover{background:#e0eeff;color:#111a25;border-color:#e0eeff}.danger{color:#ffc0c0;background:#351b20;border-color:#5e3039}.danger:hover{background:#51272d}.mini{min-height:30px;padding:0 8px;font-size:.76rem}.selected{background:#263548;border-color:#4d6380;color:#d9e9fa}button:disabled{opacity:.55;cursor:wait}
+.app{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}.collapsed{--sidebar:69px}.sidebar{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:24px 14px 15px;background:#0e1013;border-right:1px solid #22262d;overflow:auto}.sidebar-brand,.sidebar-footer,.login-head,.maximum{display:flex;align-items:center;gap:12px;white-space:nowrap}.sidebar-brand{padding:0 9px;margin-bottom:35px}.brand-mark{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:33px;height:33px;padding:7px;border-radius:50%;background:#edf2f8}.brand-mark i{background:#101318}.wordmark,.sidebar-footer span:last-child,.maximum span:last-child{display:grid;line-height:1.05}.wordmark strong{font-size:1.13rem;letter-spacing:-.045em;font-weight:850}.wordmark small,.sidebar-footer small,.maximum small{font-size:.55rem;letter-spacing:.19em;margin-top:5px;color:#a5afbf}.nav-group{margin-bottom:27px}.nav-group p{margin:0 10px 9px;font-size:.69rem;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--dim)}.nav-link{display:flex;gap:11px;align-items:center;min-height:43px;padding:0 10px;color:#b8c0cc;border:1px solid transparent;border-radius:8px;margin-bottom:4px;font-size:.875rem;font-weight:550;white-space:nowrap}.nav-link:hover{color:white;background:#181b20}.nav-link.active{color:#eaf3ff;background:#253142;border-color:#34465b}.nav-link.active svg{color:var(--accent)}.sidebar-footer{margin-top:auto;padding:12px 8px;border-top:1px solid var(--line)}.sidebar-footer .brand-mark{width:27px;height:27px;padding:6px}.sidebar-footer strong,.maximum strong{font-size:.83rem;letter-spacing:.025em}.collapsed .sidebar{padding-inline:9px}.collapsed .sidebar-brand{padding-left:8px}.collapsed .nav-group p,.collapsed .nav-link span,.collapsed .wordmark,.collapsed .sidebar-footer span:last-child{display:none}.collapsed .nav-link{justify-content:center}.collapsed .sidebar-footer{justify-content:center;padding-inline:0}
+.workspace{min-width:0}.topbar{height:69px;position:sticky;top:0;z-index:5;background:#0d0f12f5;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 29px;gap:12px}.top-label{white-space:nowrap;font-size:.8rem;color:#d8dde5}.top-label b{margin:0 8px;color:#626f80}.header-tools{display:flex;align-items:center;gap:12px;min-width:0}.lang{width:auto;padding:0 10px}.profile{position:relative}.profile summary{display:flex;gap:8px;align-items:center;list-style:none;font-size:.85rem;white-space:nowrap}.profile summary::-webkit-details-marker{display:none}.avatar{width:34px;height:34px;border-radius:50%;background:#2f4158;color:#dbeaff;display:inline-grid;place-items:center;position:relative;overflow:hidden;font-size:.7rem;flex:none}.avatar img{height:100%;width:100%;position:absolute;inset:0}.profile-menu{position:absolute;right:0;top:46px;width:min(310px,85vw);padding:12px;box-shadow:0 15px 55px #000a}.profile-info{display:flex;gap:10px;padding:8px 8px 13px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.profile-info span:last-child,.account-option span:nth-child(2){display:grid;gap:2px}.profile-menu h3{font-size:.8rem;margin:13px 8px 4px}.profile-actions{display:flex;justify-content:space-between;padding-top:9px;border-top:1px solid var(--line)}.account-option{display:flex;text-align:left;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:transparent;border-radius:8px;padding:7px 8px}.account-option:hover{background:#202733;border-color:#333e4e}.account-option strong{font-size:.875rem}.account-option small{font-size:.77rem}.account-option span:nth-child(2){flex:1}
+main{max-width:1580px;margin:0 auto;padding:26px 29px 56px;display:grid;gap:24px}.page-heading,.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.page-heading p{margin-top:7px}.section-heading{margin-bottom:14px}.subtle-link,.breadcrumb{font-size:.85rem;color:var(--accent);font-weight:650}.subtle-link:hover,.breadcrumb:hover{text-decoration:underline}.breadcrumb{display:flex;gap:5px;align-items:center;width:max-content}.global-search,.local-search{display:flex;gap:10px;align-items:center;border:1px solid #343d49;border-radius:10px;background:#12171f;color:#a9bad0;padding:6px 6px 6px 13px;min-width:0}.global-search input,.local-search input{flex:1;min-width:0;border:0;background:none;outline:none;padding:6px 1px;color:#f2f6fc}.global-search:focus-within,.local-search:focus-within{outline:1px solid var(--accent)}.global-search input:focus-visible,.local-search input:focus-visible{outline:0}.global-search input::placeholder,.local-search input::placeholder{color:#a6b1c1}.header-search{height:40px;width:clamp(160px,24vw,315px);padding:3px 5px 3px 10px}.header-search input{font-size:.78rem}.header-search .btn{font-size:.7rem;min-height:28px;padding:0 8px}.header-search svg{width:15px}.hero-search{max-width:570px;margin-top:22px}.results-search{max-width:790px}
+.hero{min-height:276px;position:relative;display:grid;align-items:center;overflow:hidden;padding:29px 35px;background:radial-gradient(ellipse at 83% 30%,#253345 0,#141b25 35%,#101317 72%);border:1px solid #333d4a;border-radius:19px;isolation:isolate}.hero-content{position:relative;z-index:1}.hero h1{margin:10px 0 9px;font-size:clamp(2.25rem,4.4vw,4rem);letter-spacing:-.065em}.hero p{font-size:1rem}.hero .eyebrow span{display:inline-block;width:13px;height:2px;background:var(--accent);margin-right:10px;vertical-align:middle}.hero-art{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center left;padding-left:73%;z-index:-1;overflow:hidden}.orbit{position:absolute;inset:4% -15% -36% 53%;border:1px solid #8ba7cc24;border-radius:50%;transform:rotate(-20deg);box-shadow:0 0 0 22px #a3b7d007,0 0 0 54px #a3b7d008,0 0 0 83px #a3b7d007}.sculpture{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:clamp(125px,16vw,238px);aspect-ratio:1;transform:perspective(700px) rotateX(15deg) rotateY(-25deg) rotateZ(-13deg);filter:drop-shadow(12px 28px 22px #0009)}.sculpture i{position:relative;border-radius:14%;background:linear-gradient(139deg,#e7f2ff 0%,#8295ad 15%,#242e3b 39%,#141b24 64%,#6f8ca9 87%,#a2b9d3 100%);border:1px solid #a0b3cb;box-shadow:inset 2px 2px 5px #e5f3ff79,inset -3px -4px 9px #1c2335,5px 7px 0 #202c3a,7px 9px 0 #131925}.sculpture i:nth-child(3n){background:linear-gradient(150deg,#bddaf0,#3b5067 30%,#141b25 65%,#819db8)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat{padding:17px;display:flex;align-items:center;gap:13px;min-height:91px}.stat:hover,.record:hover{background:#191d23;border-color:#546379}.stat-icon{display:grid;place-items:center;width:41px;height:41px;border-radius:10px;background:#243142;color:var(--accent);flex:none}.stat>span:last-child{display:grid;gap:0}.stat small{font-size:.81rem;font-weight:550}.stat strong{font-size:1.62rem;line-height:1.18;letter-spacing:-.04em}.insights{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}.inventory-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inventory-grid div{border:1px solid #282e36;background:#171b20;border-radius:10px;padding:9px 11px;display:grid}.inventory-grid strong{font-size:1.38rem;font-weight:700}.inventory-grid small{font-size:.78rem}.bars{display:grid;gap:6px}.bars a{display:grid;grid-template-columns:minmax(106px,1fr) minmax(48px,1.2fr) 16px;gap:9px;align-items:center;font-size:.76rem;color:#c3ccd8}.bars a:hover{color:#fff}.bars i{height:5px;background:#2b323d;border-radius:20px;overflow:hidden}.bars b{display:block;background:linear-gradient(90deg,#6c8cb3,#bedaee);height:100%;width:var(--bar);border-radius:20px}
+.records{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,221px),1fr));gap:14px}.record{overflow:hidden;display:block;min-width:0;transition:background .15s,border-color .15s}.record-image{aspect-ratio:1.65;position:relative;background:radial-gradient(ellipse at top left,#344257,#181e28 65%);overflow:hidden}.record-image img,.gallery-main img{width:100%;height:100%}.photo-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:115px;color:#8599b4}.failed-image{opacity:0}.image-label{position:absolute;left:10px;top:10px}.record-body{padding:13px}.record-body h3{margin:5px 0;font-size:1.02rem;overflow-wrap:anywhere}.record-body p{font-size:.8rem}.record-body .eyebrow{font-size:.66rem}.record-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:9px;font-size:.73rem;color:#c2cbd9}.badge,.tag{display:inline-flex;padding:3px 7px;border-radius:6px;font-size:.7rem;line-height:1.3;font-weight:650;background:#253043;color:#dbeaff;border:1px solid #576c8955}.image-label .badge{background:#151c26eb}.badge.available,.badge.completed{background:#183329;color:#b8efcf}.badge.partially-available,.badge.pitching,.badge.in-production{background:#392e1b;color:#f4d49a}.badge.in-use,.badge.confirmed{background:#222e46;color:#c1d6ff}.badge.archived,.badge.unavailable{background:#41272e;color:#ffd0d5}.tag{background:#23272d;color:#bcc5d1;border-color:#323a45}.records.list{grid-template-columns:1fr}.records.list .record{display:grid;grid-template-columns:160px 1fr}.records.list .record-image{height:100%;min-height:107px}.records.list .record-body{align-self:center}
+.browse{display:grid;grid-template-columns:225px minmax(0,1fr);align-items:start;gap:16px}.browse-main{min-width:0}.filter-panel{padding:15px}.filter-panel h2{font-size:1rem}.filter-panel h3{color:var(--accent);margin:3px 0}.filter-panel form,.filter-set{display:grid;gap:10px}.filter-panel form{margin-top:13px}.field{display:grid;gap:5px;min-width:0;font-size:.86rem;color:#d0d7e3}.field em{color:var(--accent);font-style:normal}.field input,.field select,.field textarea{width:100%;min-width:0;background:#11151a;border:1px solid #343c46;border-radius:8px;padding:8px 10px;min-height:41px;font-size:.875rem;color:#f5f7fa}.field select{appearance:none;padding-right:27px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b8c6da' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}.field textarea{min-height:90px;resize:vertical}.check{display:flex;align-items:center;gap:8px;color:#d0d7e3;font-size:.85rem}.check input{accent-color:#bad4f1;width:16px;height:16px;margin:0;flex:none}.toolbar{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-bottom:15px;flex-wrap:wrap}.toolbar .field{margin-left:auto;min-width:135px}.toolbar .local-search{height:41px;flex:1;min-width:140px}.result-count{align-self:center;font-size:.8rem}.view-toggle,.scopes{display:flex;gap:4px;flex-wrap:wrap}.result-group+.result-group{margin-top:22px}.empty{padding:32px 18px;display:grid;justify-items:center;text-align:center;gap:8px;color:var(--accent)}.empty h3{color:var(--ink)}.empty .btn{margin-top:8px}
+.detail-overview{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.detail-tags{display:flex;gap:6px;margin-top:10px}.gallery{position:relative;min-width:0}.gallery-main{position:relative;overflow:hidden;background:#1a222d;border-radius:var(--radius);aspect-ratio:1.61}.gallery-prev,.gallery-next{position:absolute;top:calc(50% - 20px);background:#131922d9}.gallery-prev{left:10px}.gallery-next{right:10px}.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.thumbs button{width:71px;height:50px;overflow:hidden;padding:0;border:2px solid var(--line);border-radius:7px}.thumbs button.selected{border-color:var(--accent)}.thumbs img{width:100%;height:100%}.detail-panel>h2{margin-bottom:14px}.detail-panel p{margin-bottom:10px}.facts{display:grid;gap:9px;margin:0 0 12px}.facts div{display:grid;grid-template-columns:minmax(110px,.75fr) 1fr;gap:10px}.facts dt{color:var(--muted);font-size:.875rem}.facts dd{margin:0;overflow-wrap:anywhere;font-size:.875rem}.custom-grid,.custom-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}.custom-images{margin-bottom:10px}.custom-images img{width:100%;aspect-ratio:1.5;border-radius:8px}.account-card{display:flex;gap:14px}.account-card .avatar{width:64px;height:64px;font-size:1rem}.account-card .facts{flex:1}.panel>h2+.row{margin-top:15px}
+#record-form{display:grid;gap:15px;max-width:1000px}.form-section{padding:20px;display:grid;gap:14px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fields .mini{margin-top:6px}.upload{display:grid;gap:10px}.drop-zone{position:relative;min-height:97px;display:grid;place-content:center;justify-items:center;gap:3px;border:1px dashed #50627b;border-radius:11px;color:var(--accent);background:#151c25;cursor:pointer}.drop-zone input{max-width:100%;position:absolute;inset:0;opacity:0;cursor:pointer}.drop-zone:focus-within{outline:2px solid var(--accent)}.upload-items{display:flex;flex-wrap:wrap;gap:8px}.upload-tile{position:relative;width:135px;min-height:115px;background:#111820;border-radius:8px;overflow:hidden}.upload-tile img{width:100%;height:90px}.upload-tile .badge{position:absolute;top:5px;left:5px}.tile-actions{display:flex;justify-content:center;gap:3px;padding:4px}.tile-actions .icon-btn{width:27px;min-height:26px}.picker{max-height:245px;overflow:auto;padding:7px 10px;background:#101418;border:1px solid var(--line);border-radius:8px}.picker .check{padding:7px 1px;border-bottom:1px solid #252b34}.picker small{margin-left:7px}.custom{border:1px solid var(--line);border-radius:9px;padding:13px;display:grid;gap:10px}.form-actions{display:flex;justify-content:flex-end;gap:8px}.error{color:#ffc1c4}.error:empty{display:none}
+.login{display:grid;grid-template-columns:1.25fr 1fr;min-height:100vh}.login-brand{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:100%;padding:36px 7vw 32px;background:radial-gradient(ellipse at 82% 44%,#263546,#131a23 38%,#090a0d 72%);border-right:1px solid var(--line);overflow:hidden}.login-copy h1{margin:14px 0 15px;font-size:clamp(4rem,11vw,10rem);line-height:.78;letter-spacing:-.09em}.login-copy h1 span{color:#a9c7e6}.login-copy p{font-size:clamp(.95rem,1.5vw,1.25rem);max-width:260px;color:#d4dce7}.login-brand .hero-art{padding-left:56%;inset:0 -18% 0 0;opacity:.85}.login-brand .sculpture{width:clamp(120px,22vw,350px)}.login-controls{display:grid;place-items:center;position:relative;padding:65px 25px 30px}.login-lang{position:absolute;top:21px;right:25px}.login-panel{width:min(100%,400px);display:grid;gap:15px}.login-panel h2{font-size:1.66rem}.login-primary{min-height:47px}.accounts{border:1px solid var(--line);border-radius:12px;background:#111317;padding:7px}
+#toast{position:fixed;right:20px;bottom:17px;z-index:10}.notification{border:1px solid #527760;background:#172e24;color:#d3f6dd;border-radius:10px;padding:11px 15px;box-shadow:0 12px 35px #0008}.notification.error{border-color:#805259;background:#3c2327;color:#ffd1d6}dialog{background:#171b21;color:var(--ink);border:1px solid #485466;border-radius:15px;padding:22px;max-width:min(90vw,430px)}dialog::backdrop{background:#000a}dialog p{margin:10px 0 18px}dialog .row{justify-content:flex-end}.skeleton{min-height:250px;margin:32px;background:linear-gradient(100deg,#14181e 25%,#222a33 50%,#14181e 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;border-radius:var(--radius)}@keyframes shimmer{to{background-position:-200% 0}}
+@media(max-width:1050px){:root{--sidebar:190px}.topbar{padding-inline:17px}main{padding-inline:17px}.hero{padding-inline:25px}.hero-search{max-width:min(80%,570px)}.stats{gap:7px}.stat{padding:11px;gap:8px}.stat-icon{width:34px;height:34px}.browse{grid-template-columns:185px minmax(0,1fr)}}
+@media(max-width:780px){.app{--sidebar:57px}.sidebar{padding-inline:6px}.sidebar .wordmark,.sidebar .nav-group p,.sidebar .nav-link span,.sidebar .sidebar-footer span:last-child{display:none}.sidebar .nav-link{justify-content:center}.sidebar-brand{padding-inline:6px}.topbar{padding-inline:10px}.top-label{display:none}.profile summary>span:not(.avatar){display:none}.header-tools{gap:5px}.header-search{width:clamp(112px,44vw,300px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.insights,.detail-overview{grid-template-columns:1fr}.browse{grid-template-columns:1fr}.filter-panel form,.filter-set{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-set{grid-column:1/-1}.filter-set h3{grid-column:1/-1}.hero{padding:24px 16px;min-height:220px}.hero-art{opacity:.52}.hero-search{max-width:100%}.login-brand{padding:27px 5vw}.records{grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr))}}
+@media(max-width:510px){main{padding:15px 10px 35px;gap:17px}.login{grid-template-columns:1fr}.login-brand{min-height:280px}.login-copy h1{font-size:4rem}.login-controls{padding-top:58px}.hero h1{font-size:2rem}.hero-search .btn,.header-search .btn{padding:0 7px}.hero-search input{font-size:.8rem}.fields{grid-template-columns:1fr}.records.list .record{grid-template-columns:95px 1fr}.toolbar .field{margin-left:0}.hero-art{padding-left:60%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.sidebar nav{overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+.nav-library summary,.nav-branch summary{cursor:pointer;list-style:none}
+.nav-library summary::-webkit-details-marker,.nav-branch summary::-webkit-details-marker{display:none}
+.nav-library .nav-link>svg:last-child{margin-left:auto}
+.nav-tree{margin:3px 0 6px 12px;border-left:1px solid #343d49;padding-left:8px}
+.nav-tree a,.nav-branch summary{display:block;padding:8px 6px;color:#bfcddd;font-size:.86rem;border-radius:6px}
+.nav-tree a:hover,.nav-branch summary:hover,.nav-tree a[aria-current]{background:#24303d;color:#fff}
+.nav-branch summary::after{content:'+';float:right}
+.nav-branch[open] summary::after{content:'−'}
+.nav-branch>div{padding-left:8px}
+.collapsed .nav-tree{margin-left:0;padding-left:1px}
+.collapsed .nav-tree a,.collapsed .nav-branch summary{overflow-wrap:anywhere;font-size:.75rem;padding-inline:2px}
+.division-panel,.booking-panel{margin-block:16px}
+.division-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.booking-panel h2{margin-bottom:16px}
+.booking-lines,.booking-calendar{list-style:none;padding:0}
+.booking-lines li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 0;border-bottom:1px solid #303844}
+.booking-lines p{margin:4px 0;color:#b0bfd0}
+.booking-item{display:grid;grid-template-columns:minmax(0,2fr) minmax(72px,1fr) auto;align-items:end;gap:8px;margin:12px 0}
+.booking-item small{grid-column:1/-1;color:#b0bfd0}
+.booking-calendar,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calendar-days{margin-top:12px;color:#b0bfd0;text-align:center;font-size:.8rem}
+.booking-calendar li{background:#181f28;border:1px solid #303844;border-radius:6px;min-height:66px;padding:5px;overflow-wrap:anywhere}
+.booking-calendar .calendar-gap{visibility:hidden}
+.booking-calendar strong,.booking-calendar small{display:block}
+.booking-calendar .badge{display:block;width:fit-content;max-width:100%;font-size:.68rem;padding:2px 4px}
+.badge.reserved{color:#ffe2a1;background:#40331e}
+.badge.booked{color:#a8edc8;background:#1c3d31}
+.badge.declined{color:#ffc0be;background:#452b2d}
+@media(max-width:780px){.nav-tree{margin-left:0;padding-left:1px}.nav-tree a,.nav-branch summary{font-size:.72rem;overflow-wrap:anywhere;padding-inline:2px}.booking-alert{display:none}.booking-calendar li{padding:3px}.booking-calendar small{font-size:.65rem}.booking-item{grid-template-columns:1fr 70px}.booking-item .btn{justify-self:start}}
+
+.booking-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.booking-calendar li:not(.calendar-gap){padding:0}
+.booking-calendar button{display:block;width:100%;height:100%;min-height:68px;text-align:left;padding:5px;border:1px solid transparent;border-radius:5px;color:inherit;background:none;cursor:pointer}
+.booking-calendar button:hover:not(:disabled){background:#31445c}
+.booking-calendar button[aria-pressed="true"]{background:#304765;border-color:#9fbce3}
+.booking-calendar button:disabled{opacity:.52;cursor:default}
+.booking-selection{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.booking-selection .field{flex:1}
+.booking-photo{width:112px;height:75px;flex:none;border-radius:8px;background:#242c36;overflow:hidden}
+.booking-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.booking-photo .photo-placeholder{width:100%;height:100%;display:grid;place-items:center}
+.booking-line-info{flex:1;min-width:160px}
+.booking-highlight{outline:2px solid #a9c7e8;outline-offset:3px;border-radius:5px}
+.btn.booking-approve{background:#286844;border-color:#3e9b63;color:#fff}
+.btn.booking-approve:hover{background:#327b51}
+.btn.booking-decline{background:#812f35;border-color:#c3505a;color:#fff}
+.btn.booking-decline:hover{background:#9a3b42}
+.notification-bell{position:relative;flex:none}
+.notification-bell summary{position:relative;list-style:none;cursor:pointer}
+.notification-bell summary::-webkit-details-marker{display:none}
+.notification-bell summary b{position:absolute;top:-5px;right:-4px;min-width:17px;height:17px;border-radius:12px;background:#b9d5f9;color:#172236;text-align:center;font-size:.68rem;line-height:17px;padding-inline:3px}
+.notification-popover{position:absolute;z-index:20;right:0;top:calc(100% + 9px);width:min(315px,75vw);max-height:320px;overflow:auto;background:#202833;padding:6px;box-shadow:0 12px 30px #0009}
+.notification-popover p{padding:8px}
+.notice-link{display:grid;gap:4px;width:100%;text-align:left;background:none;border:0;border-radius:6px;color:inherit;cursor:pointer;padding:9px}
+.notice-link:hover,.notice-link.unread{background:#303e51}
+.notice-link small{color:#c4d2e5}
+@media(max-width:600px){.booking-calendar button{padding:2px}.booking-calendar .badge{font-size:.58rem}.booking-photo{width:80px;height:60px}}
+
+.nav-backdrop{display:none}
+.booking-code{color:#c6dbf6;font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+ .app,.app.collapsed{grid-template-columns:minmax(0,1fr)}
+ .app .sidebar{position:fixed;inset:0 auto 0 0;height:100dvh;width:min(300px,85vw);z-index:60;visibility:hidden;transform:translateX(-100%);padding-inline:12px;transition:transform .18s ease,visibility .18s}
+ .app.mobile-nav-open .sidebar{transform:translateX(0);visibility:visible}
+ .app.mobile-nav-open .nav-backdrop{display:block;position:fixed;inset:0;z-index:59;width:100%;height:100%;border:0;background:#0009}
+ .app .sidebar .wordmark,.app .sidebar .nav-group p,.app .sidebar .nav-link span,.app .sidebar .sidebar-footer span:last-child{display:revert}
+ .app .sidebar .nav-link{justify-content:flex-start;min-height:44px}
+ .app .sidebar .nav-tree{margin-left:12px;padding-left:8px}
+ .app .sidebar .nav-tree a{font-size:.9rem;padding:10px 7px}
+ .workspace,.header-tools,.booking-panel,.booking-selection .field{min-width:0}
+ .header-tools{flex:1;justify-content:flex-end}
+ .topbar .icon-btn,.topbar .profile summary{min-width:40px;min-height:42px}
+ .booking-tabs .btn,.booking-panel .btn{min-height:44px}
+}
+@media(max-width:600px){
+ .header-search{width:auto;flex:1}
+ .header-tools .header-search .btn{display:none}
+ .header-search input,.field input,.field select,.field textarea{font-size:16px}
+ .topbar{gap:6px;padding-inline:8px}
+ .booking-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .booking-tabs .btn{justify-content:center;text-align:center;padding-inline:6px}
+ .booking-calendar,.calendar-days{gap:2px}
+ .booking-calendar button{min-height:58px}
+ .booking-calendar .badge{font-size:.52rem;padding:1px}
+ .booking-selection{gap:8px}
+ .booking-line-info{min-width:0;overflow-wrap:anywhere}
+ .page-heading,.toolbar,.booking-panel .row,.form-actions{flex-wrap:wrap}
+ .booking-panel .row.spread>.btn{font-size:.75rem;padding-inline:7px}
+ .records:not(.list){grid-template-columns:minmax(0,1fr)}
+ .fields,.filter-panel form,.filter-set{grid-template-columns:minmax(0,1fr)}
+ .profile-menu{max-width:calc(100vw - 16px)}
+}
+
+</style></head>
+<body><div id="root" aria-busy="true"><div class="skeleton"></div></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog><script type="module">
+const modules={};
+modules["booking"]=(()=>{
+const divisionLinks = [
+  ['Set & Stage', 'Set & Stage Assets'], ['Visual Merchandising', 'VM Assets'],
+  ['RII', 'RII Assets'], ['TTI', 'TTI Assets'], ['Event Team', 'Event Assets']
+];
+const libraryUrl = (filters = {}) => '#/assets?' + new URLSearchParams(filters);
+const canApprove = (user, item) => !!user &&
+  (user.role === 'admin' || user.bookingAdmin && user.division === item.division);
+
+const active = item => item.status === 'Reserved' || item.status === 'Booked';
+const bookable = asset => asset.nature === 'Physical' && !asset.archivedAt;
+function availableUnits(db, asset, start, end) {
+  const capacity = bookable(asset) && !asset.unavailable ? asset.available || 0 : 0;
+  const events = (db.bookings || []).filter(item => item.assetId === asset.id && active(item) &&
+    item.start < end && item.end > start).flatMap(item => [
+      [Math.max(start, item.start), item.quantity], [Math.min(end, item.end), -item.quantity]
+    ]);
+  events.sort(([at, delta], [other, otherDelta]) => at - other || delta - otherDelta);
+  let units = 0, peak = 0;
+  for (const [, delta] of events) {
+    units += delta;
+    peak = Math.max(peak, units);
+  }
+  return Math.max(0, capacity - peak);
+}
+
+function withBookingDemo(db) {
+  if (db.bookings) return db;
+  const now = Date.now();
+  const sample = ['a0-0', 'a0-1'].map(id => db.assets.find(asset => asset.id === id))
+    .filter(asset => asset && bookable(asset) && asset.available && !asset.unavailable);
+  return {...db, bookings: sample.map(asset => ({
+    id: 'demo-' + asset.id, requestId: 'demo-request', assetId: asset.id, assetName: asset.name, assetCode: asset.code,
+    division: asset.division, start: now - 3600000, end: now + 172800000,
+    quantity: Math.min(2, asset.available), requester: '3', purpose: 'Demo · Nusantara Design Week',
+    status: 'Reserved', createdAt: now
+  })), bookingReads: {}};
+}
+
+function bookingNotices(db, user) {
+  const reads = db.bookingReads?.[user.id] || [];
+  return (db.bookings || []).flatMap(item => {
+    const notices=[];
+    const add=(type,tab,message,time=item.createdAt)=>notices.push({id:item.id+':'+type,item,tab,message,time});
+    if(item.requester===user.id){
+      add('sent','requests','Asset booking request sent');
+      if(item.status!=='Reserved') add('decision','bookings',item.status==='Booked'?
+        'Asset booking request approved':'Asset booking request declined',item.decidedAt);
+    }
+    if(item.status==='Reserved'&&canApprove(user,item)) add('request','approvals','New asset booking request');
+    return notices;
+  }).sort((a,b)=>b.time-a.time).map(notice=>({...notice,unread:!reads.includes(notice.id)}));
+}
+
+function changeBooking(db, user, action, input) {
+  if (!user) throw Error('Sign in to continue');
+  const next = structuredClone(withBookingDemo(db));
+  if (action === 'read') {
+    const notice=bookingNotices(next,user).find(record=>record.id===input.id);
+    if(notice) next.bookingReads[user.id]=[...new Set([...(next.bookingReads[user.id]||[]),notice.id])];
+    return {next};
+  }
+  if (action === 'submit') {
+    const {items} = input;
+    const purpose = input.purpose?.trim();
+    if (!purpose || !items?.length) throw Error('Enter a purpose and select at least one physical asset');
+    const requestId = crypto.randomUUID(), selected = new Set();
+    for (const {assetId,quantity,start=input.start,end=input.end} of items) {
+      if(!Number.isFinite(start)||!Number.isFinite(end)||start>=end||start<Date.now()-60000) {
+        throw Error('Choose a future start and a later end time for each asset');
+      }
+      const asset = next.assets.find(record => record.id === assetId);
+      if (!asset || !bookable(asset)) throw Error('Only active physical assets can be booked');
+      if (selected.has(assetId) || !Number.isInteger(quantity) || quantity < 1) throw Error('Enter a valid quantity for each asset');
+      const remaining = availableUnits(next, asset, start, end);
+      if (quantity > remaining) throw Error(asset.name + ': only ' + remaining + ' units available for these dates');
+      selected.add(assetId);
+      next.bookings.push({id: crypto.randomUUID(), requestId, assetId, assetName: asset.name, assetCode: asset.code,
+        division: asset.division, start, end, quantity, requester: user.id, purpose,
+        status: 'Reserved', createdAt: Date.now()});
+    }
+    return {next, id: requestId};
+  }
+  const item = next.bookings.find(record => record.id === input.id);
+  if (!item || !canApprove(user, item)) throw Error('You do not have permission for this action');
+  if (item.status !== 'Reserved') throw Error('This asset request has already been decided');
+  if (!['approve', 'decline'].includes(action)) throw Error('Unknown action');
+  item.status = action === 'approve' ? 'Booked' : 'Declined';
+  item.decidedAt = Date.now();
+  item.decidedBy = user.id;
+  return {next, id: item.id};
+}
+
+return {divisionLinks,libraryUrl,canApprove,bookable,availableUnits,withBookingDemo,bookingNotices,changeBooking};
+})();
+modules["model"]=(()=>{
+const {changeBooking, withBookingDemo}=modules["booking"];
+
+const categories = {
+  Furniture: ['FUR','Lounge Seating','Tables','Chairs'], Production: ['PRO','Stage','Scenic Structures','Display Systems'],
+  Technology: ['TEC','Lighting','Audio','Video'], Vehicle: ['VEH','Models','Transport','Show Vehicles'],
+  Venue: ['VEN','Exhibition Halls','Ballrooms','Outdoor Spaces'], 'Decoration & Props': ['DEC','Props','Florals','Plinths'],
+  'Logo & Brand Identity': ['LBI','Logo Systems','Brand Guidelines','Templates']
+};
+const divisions = ['Set & Stage','Event Team','Visual Merchandising','RII','TTI'];
+const users = ['Master Admin','Aditya Pratama','Nadia Putri','Clara Wijaya','Rizky Ananda','Dimas Saputra'].map((fullName,i)=>({
+  id:String(i),fullName,division:divisions[i-1]||'MAXIMUM Group',role:i===0?'admin':i===1?'designer':'division',
+  bookingAdmin:i>0, email:i===0?'mayang@maximum.example':fullName.toLowerCase().replace(' ','.')+'@maximum.example'
+}));
+const statuses = ['Pitching','Confirmed','Completed'];
+const realizations = ['Existing / Produced','Not Yet Produced','In Production'];
+const docs = ['Event Brief','Event Deck','Design Deck','Final Artwork','SketchUp Files','Production Drawings'];
+const inventoryStates = ['Available','Partially Available','In Use','Unavailable'];
+const inventory = a => a.nature!=='Physical' ? '' : a.unavailable || !a.total ? 'Unavailable' : a.available===a.total?'Available':a.available===0?'In Use':'Partially Available';
+const mayCreateProject = user => !!user;
+const may = (user,kind,action,record={}) => !!user && (user.role==='admin' || (action==='delete' ? false :
+  kind==='project' ? user.role==='designer' && action!=='restore' : record.division===user.division));
+const ss = 'https://images.unsplash.com/';
+const photo = ids => ids.map(id=>ss+'photo-'+id+'?auto=format&fit=crop&w=950&q=82');
+const photos = [
+  photo(['1567538096630-e0c55bd6374c','1503602642458-232111445657','1494438639946-1ebd1d20bf85','1538688525198-9b88f6f53126']),
+  photo(['1506157786151-b8491531f063','1492684223066-81342ee5ff30','1521334884684-d80222895322']),
+  photo(['1514525253161-7a46d19cd819','1516280440614-37939bbacd81','1598488035139-bdbb2231ce04']),
+  photo(['1503376780353-7e6692767b70','1492144534655-ae79c964c9d7']),
+  photo(['1519167758481-83f550bb49b3','1511578314322-379afb476865','1517457373958-b7bdd4587205']),
+  photo(['1470229722913-7c0e2dbbafd3','1505236858219-8359eb29e329','1490312278390-ab64016e0aa9']),
+  photo(['1634942537034-2531766767d1','1541701494587-cb58502866ab'])
+];
+const assetNames = [
+  ['Forma Lounge Chair','Arc Side Table','Alto Bar Stool','Raya Modular Sofa','Studio Task Chair','Linea Bench','Nusa Cocktail Table','Cove Armchair'],
+  ['Aperture Main Stage','Modular LED Portal','Horizon Scenic Wall','Nimbus Display Frame','Axis Projection Truss','Folding Presentation Deck','Lantern Entrance Arch','Halo Stage Riser'],
+  ['Beam 300 Moving Head','Line Array Kit','Cinema LED Wall','Wireless Presenter Kit','Studio Audio Console','Pocket Uplight','Media Playback Rack','Optical Capture Rig'],
+  ['Electric Show Coupe','Logistics Box Van','Display Scooter','Compact Utility Cart','Classic Shuttle','Showroom SUV','Cargo Sprinter','Concept Track Car'],
+  ['Meridian Exhibition Hall','Grand Atrium','Parkside Pavilion','Harbour Terrace','Northpoint Ballroom','Gallery 12','Studio Courtyard','Summit Hall'],
+  ['Brushed Steel Plinth','Paper Lantern Set','Orbit Sculptural Prop','Botanical Divider','Amber Table Centrepiece','Satin Display Cylinder','Mirror Column','Fabric Canopy'],
+  ['MAXIMUM Brand Kit','Meridian Wordmark','Forma Presentation Kit','Raya Signage System','Alto Brand Guidelines','Crossfade Motion Mark','Orbit Event Lockup','Horizon Partner Marks']
+];
+const projectNames = ['Nusantara Design Week','Velocity Electric Launch','Meridian Partner Summit','Orbit Immersive Showcase','Forma Retail Experience','Horizon Creative Forum','Raya Awards Night','Altura Technology Expo','Crossfade Festival','Nocturne Gallery Opening','Lumen Brand Pavilion','Archipelago Media Preview'];
+const date = (i,year=2026)=>new Date(Date.UTC(year,8,i+1,10)).toISOString();
+function seed() {
+  const assets = Object.keys(categories).flatMap((category,c)=>assetNames[c].map((name,i)=>{
+    const digital=c===6 || i===6 || (c===1 && i===1);
+    return {id:'a'+c+'-'+i,code:categories[category][0]+'-'+String(i+1).padStart(3,'0'),name,category,subcategory:categories[category][1+i%3],
+      division:divisions[(i+c)%5],nature:digital?'Digital':'Physical',total:digital?undefined:8+i*2,available:digital?undefined:[8+i*2,4,0][i%3],unavailable:i===7,
+      realization:c===1?realizations[i%3]:'',images:[photos[c][i%photos[c].length],...(i%3===0?[photos[c][(i+1)%photos[c].length]]:[])],cover:0,
+      dimensions:i%2===0?'120 x 60 x 85 cm':'',material:['Powder-coated steel','Aluminium','Oak veneer','Textured polymer'][i%4],
+      specs:i%3===0?'Modular components with a protective transport case.':'',
+      description:name+' is part of the '+category.toLowerCase()+' collection for show environments, exhibits and studio projects.',
+      keywords:['event', ['modular','exhibition','studio','lighting'][i%4]],format:digital?'SKP, PNG':'',link:i%3===0?'https://drive.google.com/drive/':'',
+      createdAt:date(i+c*2),updatedAt:date(i+c*2),archivedAt:null};
+  }));
+  const projects = projectNames.map((name,i)=>({id:'p'+i,code:'PRJ-2026-'+String(i+1).padStart(3,'0'),name,status:statuses[i%3],
+    client:['Nusantara Studio','Velocity Motors','Meridian Collective','Orbit Media'][i%4],venue:['Jakarta Convention Hall','The Meridian Atrium','Northpoint Ballroom'][i%3],
+    eventDate:'2026-'+String(1+i).padStart(2,'0')+'-19',description:'Concept design and event delivery for '+name+', including scenic production, lighting and the guest journey.',
+    keywords:[['Exhibition','Launch','Conference'][i%3],'Jakarta'],pic:users[1+i%5].fullName,images:[photos[1][i%3],photos[4][i%3]],cover:0,
+    documents:i%2===0?{'Event Brief':'https://drive.google.com/drive/','Design Deck':'https://drive.google.com/drive/'}:{},
+    custom:i%3===0?[{id:'custom-'+i,name:'Bespoke entrance backdrop',category:'Production',description:'Client-specific scenic backdrop.',images:[]}]:[],
+    createdAt:date(i+10),updatedAt:date(i+10),archivedAt:null}));
+  return {assets,projects,relations:projects.flatMap((p,i)=>[assets[(i%4)*8+i%8].id,assets[8].id,assets[16+i%8].id].filter((id,index,all)=>all.indexOf(id)===index).map(assetId=>({projectId:p.id,assetId}))),
+    subcategories:Object.entries(categories).flatMap(([category,[, ...names]])=>names.map(name=>({id:category+'-'+name,category,name,createdAt:date(0)}))),
+    counters:Object.fromEntries([...Object.values(categories).map(([key])=>[key,8]),['PRJ-2026',projects.length]])};
+}
+function change(db,user,kind,action,input={}) {
+  if(kind==='booking') return changeBooking(db,user,action,input);
+  const next=structuredClone(db), collection=kind==='asset'?next.assets:next.projects;
+  const index=collection.findIndex(x=>x.id===input.id), old=collection[index];
+  const now=new Date().toISOString();
+  if ((action!=='save' && !old) || (input.id && !old)) throw Error('Record not found');
+  if (!(kind==='project' && action==='save' && !old ? mayCreateProject(user) : may(user,kind,action,old||input)) || (kind==='asset' && action==='save' && !may(user,kind,action,input))) throw Error('You do not have permission for this action');
+  if (action==='delete') {
+    collection.splice(index,1);
+    next.relations=next.relations.filter(row=>row[kind+'Id']!==old.id);
+    return {next};
+  }
+  if (action==='archive'||action==='restore') {
+    collection[index]={...old,archivedAt:action==='archive'?now:null,updatedAt:now};
+    return {next,id:old.id};
+  }
+  if(action!=='save') throw Error('Unknown action');
+  const {linked=[],...record}=input;
+  record.name=record.name?.trim();
+  if(!record.name) throw Error('Enter a name');
+  if(kind==='asset') {
+    if(!categories[record.category]||!divisions.includes(record.division)||!record.subcategory?.trim()||!['Physical','Digital'].includes(record.nature)||!record.images?.length) throw Error('Complete the required asset fields');
+    if(record.category==='Production'&&!realizations.includes(record.realization)) throw Error('Select a realization status');
+    if(record.category!=='Production') record.realization='';
+    if(record.nature==='Physical') {
+      if(![record.total,record.available].every(Number.isInteger)||record.total<0||record.available<0||record.available>record.total) throw Error('Available quantity must be between zero and total quantity');
+    } else { delete record.total; delete record.available; delete record.unavailable; }
+    record.subcategory=record.subcategory.trim();
+    const existing=next.subcategories.find(x=>x.category===record.category&&x.name.toLowerCase()===record.subcategory.toLowerCase());
+    if(existing) record.subcategory=existing.name;
+    else next.subcategories.push({id:crypto.randomUUID(),category:record.category,name:record.subcategory,createdAt:now});
+  } else {
+    if(!statuses.includes(record.status)) throw Error('Select a project status');
+    if(record.custom?.some(x=>!x.name?.trim())) throw Error('Enter a name for every custom asset');
+  }
+  const prefix=kind==='asset'?categories[record.category][0]:'PRJ-'+now.slice(0,4);
+  if(!old) next.counters[prefix]=(next.counters[prefix]||0)+1;
+  const saved={...record,id:old?.id||crypto.randomUUID(),code:old?.code||prefix+'-'+String(next.counters[prefix]).padStart(3,'0'),createdAt:old?.createdAt||now,updatedAt:now,archivedAt:old?.archivedAt||null};
+  if(old) collection[index]=saved; else collection.push(saved);
+  if(kind==='project') {
+    next.relations=next.relations.filter(x=>x.projectId!==saved.id);
+    next.relations.push(...[...new Set(linked)].filter(id=>next.assets.some(x=>x.id===id)).map(assetId=>({projectId:saved.id,assetId})));
+  }
+  return {next,id:saved.id};
+}
+const searchFields = (x,kind) => kind==='asset'?[x.name,x.code,x.category,x.subcategory,x.description,...x.keywords,x.division]:[x.name,x.code,x.client,x.venue,...x.keywords,x.description,x.status];
+function score(x,kind,query) {
+  const terms=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  const fields=searchFields(x,kind).map(s=>(s||'').toLocaleLowerCase());
+  const scores=terms.map(term=>fields.reduce((acc,s,index)=>Math.max(acc,s===term?12:s.includes(term)?(index<2?6:2):0),0));
+  return scores.some(n=>!n)?0:1+scores.reduce((a,b)=>a+b,0);
+}
+function compare(a,b,sort) {
+  switch(sort) {
+    case 'Name A-Z': return a.name.localeCompare(b.name);
+    case 'Name Z-A': return b.name.localeCompare(a.name);
+    case 'Category': return (a.category||'').localeCompare(b.category||'');
+    case 'Last Updated': return b.updatedAt.localeCompare(a.updatedAt);
+    case 'Availability': return (a.nature==='Physical'?inventoryStates.indexOf(inventory(a)):4)-(b.nature==='Physical'?inventoryStates.indexOf(inventory(b)):4);
+    case 'Quantity': return (b.total??-1)-(a.total??-1);
+    case 'Project Date': return (b.eventDate||'').localeCompare(a.eventDate||'');
+    default: return b.createdAt.localeCompare(a.createdAt);
+  }
+}
+function database() {
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open('mxm-one',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('workspace');
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+function readStore(connection) {
+  return new Promise((resolve,reject)=>{
+    const tx=connection.transaction('workspace','readwrite'), store=tx.objectStore('workspace');
+    const request=store.get('records');
+    let records;
+    request.onsuccess=()=>{
+      records=withBookingDemo(request.result||seed());
+      if(records!==request.result) store.put(records,'records');
+    };
+    tx.oncomplete=()=>resolve(records);
+    tx.onerror=()=>reject(tx.error);
+    tx.onabort=()=>reject(tx.error||Error('Could not open the workspace storage'));
+  });
+}
+function writeStore(connection,user,kind,action,input) {
+  return new Promise((resolve,reject)=>{
+    const tx=connection.transaction('workspace','readwrite'), store=tx.objectStore('workspace');
+    const request=store.get('records');
+    let result;
+    request.onsuccess=()=>{
+      try { result=change(withBookingDemo(request.result||seed()),user,kind,action,input); store.put(result.next,'records'); }
+      catch(error) { reject(error); tx.abort(); }
+    };
+    tx.oncomplete=()=>resolve(result);
+    tx.onerror=()=>reject(tx.error);
+    tx.onabort=()=>reject(tx.error||Error('The change could not be saved'));
+  });
+}
+
+return {categories,divisions,users,statuses,realizations,docs,inventoryStates,inventory,mayCreateProject,may,photos,seed,change,searchFields,score,compare,database,readStore,writeStore};
+})();
+modules["ui"]=(()=>{
+const { inventory }=modules["model"];
+const paths={
+ home:'M3 10l9-7 9 7v10H3z M9 20v-7h6v7',layers:'M12 3l9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5',folder:'M3 6h7l2 3h9v11H3z',plus:'M12 5v14 M5 12h14',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M9.7 2.8h4.6l.5 2.4 1.6.9 2.3-.8 2.3 4-1.8 1.6v2l1.8 1.7-2.3 4-2.3-.8-1.6.9-.5 2.4H9.7l-.5-2.4-1.6-.9-2.3.8-2.3-4 1.8-1.7v-2L3 9.3l2.3-4 2.3.8 1.6-.9z',bell:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M10 21h4',search:'M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',menu:'M3 5h18v14H3z M9 5v14',box:'M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 5 9-5 M12 12v9',digital:'M3 4h18v13H3z M8 21h8m-4-4v4',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',list:'M5 5h15M5 12h15M5 19h15',chevron:'m6 9 6 6 6-6',globe:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3c4 5 4 13 0 18-4-5-4-13 0-18',close:'M6 6l12 12M18 6 6 18',edit:'m4 16 12-12 4 4L8 20H4z',archive:'M3 4h18v5H3z M5 9v11h14V9 M10 13h4',image:'M3 4h18v16H3z M3 16l5-5 4 4 4-3 5 5',left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',link:'M10 13l4-4 M8 15l-2 2a3 3 0 1 1-4-4l5-5a3 3 0 0 1 4 0 M13 16a3 3 0 0 0 4 0l5-5a3 3 0 0 0-4-4l-2 2'};
+const icon=(name,size=18)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+(paths[name]||paths.box)+'"/></svg>';
+const e=(v='')=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const idWords={
+ 'Browse by Category':'Telusuri berdasarkan kategori',
+ 'Dashboard':'Dasbor','Asset Library':'Pustaka Aset','Project Archive':'Arsip Proyek','Add New Asset':'Tambah Aset','Add New Project':'Tambah Proyek','My Account':'Akun Saya','Settings':'Pengaturan','Workspace':'Ruang kerja','Management':'Pengelolaan','Account':'Akun','Sign out':'Keluar','Switch account':'Ganti akun','Language':'Bahasa','English':'Inggris','Search':'Cari','Global search':'Pencarian global','Search assets, projects, IDs or keywords…':'Cari aset, proyek, ID, atau kata kunci…','Welcome back':'Selamat datang kembali','Your assets and projects, all in one place.':'Semua aset dan proyek Anda dalam satu tempat.','Total Assets':'Total Aset','Total Projects':'Total Proyek','Physical Assets':'Aset Fisik','Digital Assets':'Aset Digital','Inventory Insights':'Ringkasan Inventaris','Category Distribution':'Distribusi Kategori','Recently Added Assets':'Aset Terbaru','Recently Added Projects':'Proyek Terbaru','View all':'Lihat semua','Total Physical Quantity':'Total Unit Fisik','Available Quantity':'Jumlah Tersedia','Partially Available Assets':'Aset Tersedia Sebagian','Assets Currently In Use':'Aset Sedang Digunakan','Filters':'Filter','Clear filters':'Hapus filter','All':'Semua','Category':'Kategori','Subcategory':'Subkategori','Source Division':'Divisi Pemilik','Asset Nature':'Jenis Aset','Availability':'Ketersediaan','Include Archived':'Sertakan Arsip','Recently Added':'Terbaru','Last Updated':'Terakhir Diperbarui','Quantity':'Jumlah','Project Date':'Tanggal Proyek','Relevance':'Relevansi','Search Results':'Hasil Pencarian','Assets':'Aset','Projects':'Proyek','results':'hasil','No results found':'Tidak ada hasil','Try adjusting your search or filters.':'Coba sesuaikan pencarian atau filter.','No assets have been added yet.':'Belum ada aset.','No projects found.':'Tidak ada proyek.','Search assets…':'Cari aset…','Search projects…':'Cari proyek…','Grid':'Kisi','List':'Daftar','Sort by':'Urutkan','Project Status':'Status Proyek','Client / Brand':'Klien / Merek','Year':'Tahun','Venue':'Lokasi','Keywords':'Kata Kunci','Pitching':'Pengajuan','Confirmed':'Dikonfirmasi','Completed':'Selesai','Physical':'Fisik','Digital':'Digital','Available':'Tersedia','Partially Available':'Tersedia Sebagian','In Use':'Sedang Digunakan','Unavailable':'Tidak Tersedia','Archived':'Diarsipkan','Furniture':'Furnitur','Production':'Produksi','Technology':'Teknologi','Vehicle':'Kendaraan','Decoration & Props':'Dekorasi & Properti','Logo & Brand Identity':'Logo & Identitas Merek','Existing / Produced':'Sudah Diproduksi','Not Yet Produced':'Belum Diproduksi','In Production':'Sedang Diproduksi','Overview':'Ikhtisar','Specifications':'Spesifikasi','Availability & Files':'Ketersediaan & Berkas','Project Gallery':'Galeri Proyek','Project Documents':'Dokumen Proyek','Assets Used':'Aset yang Digunakan','Custom Project Assets':'Aset Khusus Proyek','Related Projects':'Proyek Terkait','Asset Name':'Nama Aset','Project Name':'Nama Proyek','Description':'Deskripsi','Dimensions':'Dimensi','Material':'Material','Technical Specifications':'Spesifikasi Teknis','File Format':'Format Berkas','Google Drive Link':'Tautan Google Drive','Total Quantity':'Jumlah Total','Unavailable Quantity':'Jumlah Tidak Tersedia','Realization Status':'Status Realisasi','Temporarily unavailable':'Sementara tidak tersedia','Preview Images':'Gambar Pratinjau','Cover':'Sampul','Set cover':'Jadikan sampul','Move earlier':'Geser ke awal','Move later':'Geser ke akhir','Remove':'Hapus','Add images':'Tambah gambar','Cancel':'Batal','Publish':'Terbitkan','Save changes':'Simpan perubahan','Edit':'Ubah','Archive':'Arsipkan','Restore':'Pulihkan','Delete permanently':'Hapus permanen','This action permanently removes the record and its links.':'Tindakan ini menghapus data dan tautannya secara permanen.','This record will be hidden from the default view.':'Data ini akan disembunyikan dari tampilan utama.','Event Date':'Tanggal Acara','Project PIC':'PIC Proyek','Link an asset':'Tautkan aset','Add custom asset':'Tambah aset khusus','Add New Subcategory':'Tambah subkategori','New subcategory':'Subkategori baru','Choose an option':'Pilih opsi','Browse the shared asset catalogue.':'Telusuri katalog aset bersama.','Browse ongoing and past MAXIMUM projects.':'Telusuri proyek MAXIMUM yang berlangsung dan terdahulu.','Asset published successfully':'Aset berhasil diterbitkan','Project added successfully':'Proyek berhasil ditambahkan','Changes saved':'Perubahan disimpan','Record archived':'Data diarsipkan','Record restored':'Data dipulihkan','Record deleted':'Data dihapus','Enter a name':'Masukkan nama','Complete the required asset fields':'Lengkapi kolom aset yang wajib','Select a realization status':'Pilih status realisasi','Available quantity must be between zero and total quantity':'Jumlah tersedia harus antara nol dan jumlah total','Select a project status':'Pilih status proyek','Enter a name for every custom asset':'Masukkan nama untuk setiap aset khusus','Record not found':'Data tidak ditemukan','You do not have permission for this action':'Anda tidak memiliki izin untuk tindakan ini','Choose a demo account':'Pilih akun demo','Continue as Master Admin':'Lanjutkan sebagai Mayang','Internal workspace':'Ruang kerja internal','Digital asset and project management':'Pengelolaan aset digital dan proyek','Full Name':'Nama Lengkap','Division':'Divisi','Email':'Email','Event Brief':'Ringkasan Acara','Event Deck':'Presentasi Acara','Design Deck':'Presentasi Desain','Final Artwork':'Karya Akhir','SketchUp Files':'Berkas SketchUp','Production Drawings':'Gambar Produksi','Name A–Z':'Nama A–Z','Name Z–A':'Nama Z–A','Previous image':'Gambar sebelumnya','Next image':'Gambar berikutnya','Use JPG or PNG images':'Gunakan gambar JPG atau PNG','The change could not be saved':'Perubahan gagal disimpan','Collapse sidebar':'Ciutkan bilah sisi','Expand sidebar':'Perluas bilah sisi','Back':'Kembali','Loading':'Memuat','Profile':'Profil','Date Added':'Tanggal Ditambahkan','Could not open the workspace storage':'Penyimpanan ruang kerja gagal dibuka','No images yet':'Belum ada gambar'
+};
+const translate=(lang,key)=>lang==='id'?(idWords[key]||key):key;
+const brand='<span class="brand-mark" aria-hidden="true">'+Array.from({length:9},(_,i)=>[0,1,2,4,5,6,8].includes(i)?'<i></i>':'<b></b>').join('')+'</span>';
+const logo=brand+'<span class="wordmark"><strong>MXM ONE</strong><small>MAXIMUM GROUP</small></span>';
+const portraitIds=['1534528741775-53994a69da69','1500648767791-00dcc994a43e','1531123897727-8f129e1688ce','1544005313-94ddf0286df2','1506794778202-cbf6060d4bc1','1507003211169-0a1dd7228f2d'];
+const avatar=u=>'<span class="avatar" aria-label="'+e(u.fullName)+'"><img alt="" src="https://images.unsplash.com/photo-'+portraitIds[Number(u.id)]+'?fit=crop&amp;crop=faces&amp;w=100&amp;h=100" onerror="this.remove()"><b>'+e(u.fullName.split(' ').map(n=>n[0]).slice(0,2).join(''))+'</b></span>';
+const safeLink=value=>{
+  if(!value?.trim()) return '';
+  try{const url=new URL(/^https?:\/\//i.test(value)?value:'https://'+value); return ['https:','http:'].includes(url.protocol)?url.href:''}catch{return ''}
+};
+const image=(src,alt='',extra='')=>src?'<img loading="lazy" src="'+e(src)+'" alt="'+e(alt)+'" '+extra+' onerror="this.classList.add(\'failed-image\')">':'<span class="photo-placeholder">'+icon('image',32)+'</span>';
+const badge=(status,t)=>status?'<span class="badge '+e(status.toLowerCase().replace(/[^a-z]+/g,'-'))+'">'+e(t(status))+'</span>':'';
+function card(x,kind,t) {
+ const asset=kind==='asset';
+ return '<a class="card record" href="#/'+kind+'/'+e(x.id)+'"><div class="record-image">'+image(x.images[x.cover]||x.images[0],x.name)+'<div class="image-label">'+badge(x.archivedAt?'Archived':asset?x.nature:x.status,t)+'</div></div><div class="record-body"><div class="eyebrow">'+e(x.code)+(asset?' · '+e(t(x.category)):'')+'</div><h3>'+e(x.name)+'</h3><p>'+ (asset?e(x.subcategory)+' · '+e(x.division):e(x.client||x.venue||''))+'</p><div class="record-meta">'+(asset?(x.nature==='Physical'?badge(inventory(x),t)+' <span>'+x.available+' / '+x.total+'</span>':'')+badge(x.realization,t):x.keywords.slice(0,3).map(k=>'<span class="tag">'+e(k)+'</span>').join(''))+'</div></div></a>';
+}
+const select=(name,label,items,value,t,extra='')=>'<label class="field"><span>'+e(t(label))+'</span><select name="'+e(name)+'" '+extra+'>'+items.map(item=>{const [v,l]=Array.isArray(item)?item:[item,item];return '<option value="'+e(v)+'" '+(String(v)===String(value)?'selected':'')+'>'+e(t(l))+'</option>'}).join('')+'</select></label>';
+const field=(name,label,value,t,{type='text',required=false,multi=false,placeholder='',extra=''}={})=>'<label class="field"><span>'+e(t(label))+(required?' <em>*</em>':'')+'</span>'+(multi?'<textarea name="'+name+'" '+extra+'>'+e(value)+'</textarea>':'<input name="'+name+'" type="'+type+'" value="'+e(value)+'" '+(required?'required ':'')+'placeholder="'+e(placeholder)+'" '+extra+'>')+'</label>';
+const btn=(label,action,t,iconName='',cls='')=>'<button type="button" class="btn '+cls+'" data-action="'+action+'">'+(iconName?icon(iconName,16):'')+e(t(label))+'</button>';
+const navBtn=(label,href,t,iconName='',cls='')=>'<a class="btn '+cls+'" href="'+href+'">'+(iconName?icon(iconName,16):'')+e(t(label))+'</a>';
+const empty=(title,body,t,action='')=>'<div class="empty card">'+icon('search',30)+'<h3>'+e(t(title))+'</h3>'+(body?'<p>'+e(t(body))+'</p>':'')+action+'</div>';
+const header=(title,sub,t,action='')=>'<div class="page-heading"><div><h1>'+e(t(title))+'</h1>'+(sub?'<p>'+e(t(sub))+'</p>':'')+'</div>'+action+'</div>';
+const safeDate=(value,lang)=>value?new Intl.DateTimeFormat(lang==='id'?'id-ID':'en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(value)):'';
+const gallery=(items,index,t)=>'<div class="gallery"><div class="gallery-main">'+image(items[index], '', 'fetchpriority="high"')+(items.length>1?'<button class="gallery-prev icon-btn" data-action="gallery-prev" title="'+e(t('Previous image'))+'">'+icon('left')+'</button><button class="gallery-next icon-btn" data-action="gallery-next" title="'+e(t('Next image'))+'">'+icon('right')+'</button>':'')+'</div>'+(items.length>1?'<div class="thumbs">'+items.map((src,i)=>'<button data-action="gallery-index" data-index="'+i+'" class="'+(i===index?'selected':'')+'" aria-label="'+(i+1)+'">'+image(src)+'</button>').join('')+'</div>':'')+'</div>';
+
+return {icon,e,translate,brand,logo,avatar,safeLink,image,badge,card,select,field,btn,navBtn,empty,header,safeDate,gallery};
+})();
+modules["booking-view"]=(()=>{
+const {availableUnits, bookable}=modules["booking"];
+const {users}=modules["model"];
+const {e, header, field, select, badge, navBtn, image}=modules["ui"];
+
+const zone='Asia/Jakarta', day=86400000;
+const formatter=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,dateStyle:'short',timeStyle:'short'});
+const local=time=>formatter.format(time).replace(' ','T');
+const display=time=>local(time).replace('T',' ');
+const bookingTime=(date,time)=>date&&time?Date.parse(date+'T'+time+':00+07:00'):NaN;
+function slideMonth(month,step){
+  const date=new Date(month+'-01T00:00:00Z');
+  date.setUTCMonth(date.getUTCMonth()+step);
+  return date.toISOString().slice(0,7);
+}
+const monthNow=()=>local(Date.now()).slice(0,7);
+const bookingItem=(assetId='')=>({assetId,quantity:1,month:monthNow(),from:'',until:'',startTime:'09:00',endTime:'17:00'});
+const newBooking=assetId=>({purpose:'',items:[bookingItem(assetId)]});
+function readBookingForm(form,draft){
+  const data=new FormData(form);
+  draft.purpose=data.get('purpose');
+  draft.items.forEach((item,i)=>{
+    for(const key of ['assetId','quantity','startTime','endTime']) item[key]=data.get(key+'-'+i);
+  });
+}
+function bookingPayload(draft){
+  return {purpose:draft.purpose,items:draft.items.map(item=>({
+    assetId:item.assetId,quantity:Number(item.quantity),
+    start:bookingTime(item.from,item.startTime),end:bookingTime(item.until,item.endTime)
+  }))};
+}
+function pickBookingDate(item,date){
+  if(!item.from||item.until||date<item.from){item.from=date;item.until='';}
+  else item.until=date;
+}
+const assetPhoto=(asset,name)=>'<div class="booking-photo">'+image(asset?.images?.[asset.cover??0],name)+'</div>';
+const bookingAssetLabel=(asset,fallback={})=>[asset?.code||fallback.assetCode,asset?.name||fallback.assetName].filter(Boolean).join(' ');
+
+function calendar(db,asset,item,index,t){
+  if(!asset)return '<p class="muted">'+e(t('Select a physical asset to see availability'))+'</p>';
+  const month=item.month, origin=Date.parse(month+'-01T00:00:00+07:00');
+  const count=Math.round((Date.parse(slideMonth(month,1)+'-01T00:00:00+07:00')-origin)/day);
+  const offset=new Date(month+'-01T00:00:00Z').getUTCDay();
+  const today=local(Date.now()).slice(0,10);
+  const cells=Array.from({length:count},(_,i)=>{
+    const start=origin+i*day,end=start+day,date=local(start).slice(0,10);
+    const slots=db.bookings.filter(x=>x.assetId===asset.id&&['Reserved','Booked'].includes(x.status)&&x.start<end&&x.end>start);
+    const states=[...new Set(slots.map(slot=>slot.status))];
+    const times=slots.map(slot=>display(Math.max(slot.start,start)).slice(11)+'–'+
+      (slot.end>=end?'24:00':display(slot.end).slice(11))+' · '+slot.quantity+' × '+t(slot.status)).join(', ');
+    const selected=date===item.from||date===item.until||date>item.from&&date<item.until;
+    const units=availableUnits(db,asset,start,end);
+    return '<li><button type="button" data-action="booking-date" data-index="'+index+'" data-date="'+date+
+      '" title="'+e(times)+'" aria-label="'+e(date+' · '+units+' '+t('units free throughout the day')+(times?' · '+times:''))+
+      '" aria-pressed="'+selected+'" '+(date<today?'disabled':'')+'><strong>'+(i+1)+'</strong><small>'+units+' '+e(t('free'))+
+      '</small>'+states.map(status=>badge(status,t)).join('')+'</button></li>';
+  });
+  return '<div class="row spread"><button class="btn" type="button" data-action="booking-prev" data-index="'+index+'">'+e(t('Previous month'))+
+    '</button><strong>'+e(new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric',timeZone:zone}).format(origin))+
+    '</strong><button class="btn" type="button" data-action="booking-next" data-index="'+index+'">'+e(t('Next month'))+
+    '</button></div><div class="calendar-days" aria-hidden="true">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<span>'+e(t(d))+'</span>').join('')+
+    '</div><ol class="booking-calendar">'+'<li class="calendar-gap" aria-hidden="true"></li>'.repeat(offset)+cells.join('')+
+    '</ol><p class="muted">'+e(item.from?(item.until?item.from+' – '+item.until:item.from+' · '+t('Select an end date')):t('Select a start date, then an end date'))+'</p>';
+}
+function lines(items,db,t,section,focus){
+  const approvals=section==='approvals';
+  if(!items.length)return '<p class="muted">'+e(t(approvals?'No assets awaiting your approval':'No bookings to show'))+'</p>';
+  return '<ul class="booking-lines">'+items.map(item=>{
+    const asset=db.assets.find(record=>record.id===item.assetId);
+    const requester=approvals?users.find(user=>user.id===item.requester):null;
+    const assetName=bookingAssetLabel(asset,item);
+    const code=asset?.code||item.assetCode;
+    const title=(code?'<b class="booking-code">'+e(code)+'</b> ':'')+e(asset?.name||item.assetName);
+    const assetTitle=asset?'<a class="subtle-link" href="#/asset/'+encodeURIComponent(asset.id)+'">'+title+'</a>':title;
+    return '<li id="booking-line-'+e(item.id)+'" class="'+(focus===item.id?'booking-highlight':'')+'" tabindex="-1">'+
+      assetPhoto(asset,assetName)+'<div class="booking-line-info"><strong>'+assetTitle+'</strong> '+badge(item.status,t)+
+      '<p>'+e(item.division+' · '+item.quantity+' × · '+item.purpose)+'</p><p>'+e(display(item.start)+' – '+display(item.end)+' WIB')+
+      '</p>'+(requester?'<small>'+e(requester.fullName)+' · '+e(t(requester.division))+'</small>':'')+'</div>'+
+      (approvals?'<div class="row">'+['Approve','Decline'].map(label=>'<button type="button" class="btn booking-'+
+      label.toLowerCase()+'" data-action="booking-'+label.toLowerCase()+'" data-id="'+e(item.id)+'">'+e(t(label))+'</button>').join('')+'</div>':'')+'</li>';
+  }).join('')+'</ul>';
+}
+function bookingPage(db,user,draft,t,requestedTab='new',focus=''){
+  const isAdmin=user.role==='admin'||user.bookingAdmin;
+  const tabs=[['new','New Booking Request'],['requests','My Requests'],['bookings','My Bookings'],...(isAdmin?[['approvals','Needs Approval']]:[])];
+  const tab=tabs.some(([id])=>id===requestedTab)?requestedTab:'new';
+  const top=header('Asset Booking','Book physical assets across divisions. All times use WIB (UTC+7).',t)+
+    '<nav class="booking-tabs" aria-label="'+e(t('Asset Booking'))+'">'+tabs.map(([id,label])=>'<a class="btn '+(id===tab?'selected':'')+
+    '" href="#/booking?tab='+id+'" '+(id===tab?'aria-current="page"':'')+'>'+e(t(label))+'</a>').join('')+'</nav>';
+  if(tab!=='new'){
+    const items=db.bookings.filter(item=>tab==='approvals'
+      ? item.status==='Reserved'&&(user.role==='admin'||item.division===user.division)
+      : item.requester===user.id&&(tab==='requests'||item.status==='Booked'||item.id===focus&&item.status==='Declined'));
+    return top+'<section class="card panel booking-panel"><h2>'+e(t(tabs.find(([id])=>id===tab)[1]))+'</h2>'+
+      lines(items.slice().reverse(),db,t,tab,focus)+'</section>';
+  }
+  const assets=db.assets.filter(bookable).sort((a,b)=>a.name.localeCompare(b.name));
+  const options=[['','Choose a physical asset'],...assets.map(asset=>[asset.id,bookingAssetLabel(asset)+' · '+asset.division])];
+  return top+'<form id="booking-form">'+draft.items.map((item,i)=>{
+    const asset=assets.find(x=>x.id===item.assetId);
+    const start=bookingTime(item.from,item.startTime),end=bookingTime(item.until,item.endTime);
+    const available=asset&&start<end?availableUnits(db,asset,start,end):null;
+    return '<section class="card panel booking-panel"><div class="row spread"><h2>'+e(t('Physical Asset'))+'</h2>'+
+      (draft.items.length>1?'<button type="button" class="btn" data-action="booking-remove" data-index="'+i+'">'+e(t('Remove'))+'</button>':'')+
+      '</div><div class="booking-selection">'+(asset?assetPhoto(asset,bookingAssetLabel(asset)):'')+
+      select('assetId-'+i,'Physical Asset',options,item.assetId,t,'required')+'</div><h3>'+e(t('Availability Calendar'))+'</h3>'+
+      calendar(db,asset,item,i,t)+'<div class="fields">'+
+      field('startTime-'+i,'Start Time',item.startTime,t,{type:'time',required:true})+
+      field('endTime-'+i,'End Time',item.endTime,t,{type:'time',required:true})+
+      field('quantity-'+i,'Quantity',item.quantity,t,{type:'number',required:true,extra:'min="1" step="1"'})+'</div>'+
+      (available===null?'':'<p class="muted">'+available+' '+e(t('units available for this time'))+'</p>')+'</section>';
+  }).join('')+'<section class="card panel booking-panel">'+field('purpose','Project or purpose',draft.purpose,t,{required:true})+
+    '<div class="row"><button type="button" class="btn" data-action="booking-add">'+e(t('Add Another Asset'))+
+    '</button><button class="btn primary" type="submit">'+e(t('Submit Booking Request'))+
+    '</button></div><p class="error" id="booking-error" role="alert"></p></section></form>';
+}
+const bookButton=(asset,t)=>bookable(asset)?navBtn('Book Asset','#/booking?'+new URLSearchParams({asset:asset.id}),t,'box','primary'):'';
+
+
+return {bookingTime,slideMonth,monthNow,bookingItem,newBooking,readBookingForm,bookingPayload,pickBookingDate,bookingAssetLabel,bookingPage,bookButton};
+})();
+modules["views"]=(()=>{
+const {categories,divisions,statuses,inventoryStates,inventory,may,mayCreateProject,compare,score,docs}=modules["model"];
+const {e,icon,header,navBtn,card,empty,select,field,badge,btn,gallery,safeDate,safeLink,image,avatar}=modules["ui"];
+const {divisionLinks, libraryUrl}=modules["booking"];
+const {bookButton}=modules["booking-view"];
+const all=[['','All']];
+const assetSort=['Recently Added','Name A-Z','Name Z-A','Category','Last Updated','Availability','Quantity'];
+const projectSort=['Recently Added','Name A-Z','Last Updated','Project Date','Name Z-A'];
+const searchForm=(query,t,cls='')=>'<form class="global-search '+cls+'" data-global>'+icon('search',21)+'<input name="q" aria-label="'+e(t('Global search'))+'" placeholder="'+e(t('Search assets, projects, IDs or keywords.'))+'" value="'+e(query)+'" required><button class="btn primary">'+e(t('Search'))+'</button></form>';
+const list=(items,kind,t,view='grid')=>'<div class="records '+view+'">'+items.map(x=>card(x,kind,t)).join('')+'</div>';
+const sectionHead=(title,action,t)=>'<div class="section-heading"><h2>'+e(t(title))+'</h2>'+action+'</div>';
+const linkTo=(label,href,t)=>'<a class="subtle-link" href="'+href+'">'+e(t(label))+'</a>';
+function dashboard(db,user,t) {
+ const assets=db.assets.filter(x=>!x.archivedAt), projects=db.projects.filter(x=>!x.archivedAt);
+ const physical=assets.filter(x=>x.nature==='Physical');
+ const stats=[['Total Assets',assets.length,'layers','#/assets'],['Total Projects',projects.length,'folder','#/projects'],['Physical Assets',physical.length,'box','#/search?scope=Physical+Assets'],['Digital Assets',assets.length-physical.length,'digital','#/search?scope=Digital+Assets']];
+ const insight=[['Total Physical Quantity',physical.reduce((n,a)=>n+a.total,0)],['Available Quantity',physical.reduce((n,a)=>n+a.available,0)],['Partially Available Assets',physical.filter(a=>inventory(a)==='Partially Available').length],['Assets Currently In Use',physical.filter(a=>inventory(a)==='In Use').length]];
+ const distribution=Object.keys(categories).map(category=>[category,assets.filter(a=>a.category===category).length]);
+ const largest=Math.max(1,...distribution.map(([,n])=>n));
+ return '<section class="hero"><div class="hero-content"><div class="eyebrow"><span></span>'+e(t('Internal workspace'))+'</div><h1>'+e(t('Welcome back'))+', '+e((user.role==='admin'?user.fullName:user.fullName.split(' ')[0]))+'.</h1><p>'+e(t('Your assets and projects, all in one place.'))+'</p>'+searchForm('',t,'hero-search')+'</div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="sculpture">'+Array.from({length:9},(_,i)=>[0,1,2,4,5,6,8].includes(i)?'<i></i>':'<b></b>').join('')+'</div></div></section>'+
+ '<div class="stats">'+stats.map(([label,value,ic,url])=>'<a class="card stat" href="'+url+'"><span class="stat-icon">'+icon(ic,20)+'</span><span><small>'+e(t(label))+'</small><strong>'+value+'</strong></span></a>').join('')+'</div>'+
+ '<section class="card panel division-panel">'+sectionHead('Browse by Source Division','',t)+'<div class="division-buttons">'+divisionLinks.map(([division,label])=>navBtn(label,libraryUrl({division}),t,'layers')).join('')+'</div></section>'+
+ '<section class="card panel division-panel">'+sectionHead('Browse by Category','',t)+'<div class="division-buttons">'+Object.keys(categories).map(category=>navBtn(category,libraryUrl({category}),t,'layers')).join('')+'</div></section>'+
+ '<div class="insights"><section class="card panel">'+sectionHead('Inventory Insights','',t)+'<div class="inventory-grid">'+insight.map(([label,value])=>'<div><small>'+e(t(label))+'</small><strong>'+value+'</strong></div>').join('')+'</div></section>'+
+ '<section class="card panel">'+sectionHead('Category Distribution','',t)+'<div class="bars">'+distribution.map(([label,n])=>'<a href="#/assets?category='+encodeURIComponent(label)+'"><span>'+e(t(label))+'</span><i><b style="--bar:'+100*n/largest+'%"></b></i><strong>'+n+'</strong></a>').join('')+'</div></section></div>'+
+ '<section>'+sectionHead('Recently Added Assets',linkTo('View all','#/assets',t),t)+(assets.length?list(assets.slice().sort((a,b)=>compare(a,b)).slice(0,4),'asset',t):empty('No assets have been added yet.','',t))+'</section><section>'+sectionHead('Recently Added Projects',linkTo('View all','#/projects',t),t)+(projects.length?list(projects.slice().sort((a,b)=>compare(a,b)).slice(0,4),'project',t):empty('No projects found.','',t))+'</section>';
+}
+const unique=(items,key)=>[...new Set(items.map(key).filter(Boolean))].sort();
+const year=x=>x.eventDate?.slice(0,4)||x.code.split('-')[1];
+function filters(db,f,t,asset,project){
+ return '<form id="filters">'+(asset?'<div class="filter-set">'+(project?'<h3>'+e(t('Assets'))+'</h3>':'')+
+ select('category','Category',[...all,...Object.keys(categories)],f.category,t)+select('subcategory','Subcategory',[...all,...unique(db.subcategories.filter(x=>!f.category||x.category===f.category),x=>x.name)],f.subcategory,t)+
+ select('division','Source Division',[...all,...divisions],f.division,t)+select('nature','Asset Nature',[...all,'Digital','Physical'],f.nature,t)+select('availability','Availability',[...all,...inventoryStates],f.availability,t)+'</div>':'')+
+ (project?'<div class="filter-set">'+(asset?'<h3>'+e(t('Projects'))+'</h3>':'')+select('status','Project Status',[...all,...statuses],f.status,t)+select('client','Client / Brand',[...all,...unique(db.projects,x=>x.client)],f.client,t)+
+ select('year','Year',[...all,...unique(db.projects,year).reverse()],f.year,t)+select('venue','Venue',[...all,...unique(db.projects,x=>x.venue)],f.venue,t)+field('keywords','Keywords',f.keywords,t)+'</div>':'')+
+ '<label class="check"><input name="archived" type="checkbox" '+(f.archived?'checked':'')+'>'+e(t('Include Archived'))+'</label></form>';
+}
+function browse(db,user,page,f,query,scope,view,t) {
+ const global=page==='search', hasAsset=page==='assets'||global&&scope!=='Projects', hasProject=page==='projects'||global&&!['Digital Assets','Physical Assets'].includes(scope);
+ const currentSort=f.sort||(global?'Relevance':'Recently Added');
+ const sortOptions=global?['Relevance','Recently Added','Name A-Z','Last Updated',...(hasAsset?['Category','Availability']:[]),...(hasProject?['Project Date']:[])]:hasAsset?assetSort:projectSort;
+ const activeSort=sortOptions.includes(currentSort)?currentSort:sortOptions[0];
+ const q=global?query:(f.local||'');
+ const ordered=(items,kind)=>items.map(x=>({x,rank:score(x,kind,q)})).filter(r=>r.rank).sort((a,b)=>activeSort==='Relevance'?b.rank-a.rank||compare(a.x,b.x):compare(a.x,b.x,activeSort)).map(r=>r.x);
+ const fits=(name,v)=>!f[name]||f[name]===v;
+ const assets=hasAsset?ordered(db.assets.filter(x=>(f.archived||!x.archivedAt)&&fits('category',x.category)&&fits('subcategory',x.subcategory)&&fits('division',x.division)&&fits('nature',x.nature)&&fits('availability',inventory(x))&&(!global||!['Digital Assets','Physical Assets'].includes(scope)||scope.startsWith(x.nature))),'asset'):[];
+ const projects=hasProject?ordered(db.projects.filter(x=>(f.archived||!x.archivedAt)&&fits('status',x.status)&&fits('client',x.client)&&fits('venue',x.venue)&&fits('year',year(x))&&(!f.keywords||x.keywords.some(k=>k.toLowerCase().includes(f.keywords.toLowerCase())))),'project'):[];
+ const addAsset=navBtn('Add New Asset','#/asset/new',t,'plus','primary'), addProject=mayCreateProject(user)?navBtn('Add New Project','#/project/new',t,'plus','primary'):'';
+ const single=hasAsset?assets:projects;
+ const clear=btn('Clear filters','clear-filters',t,'','mini');
+ const group=(items,kind)=>'<section class="result-group">'+sectionHead(kind==='asset'?'Assets':'Projects','<span class="muted">'+items.length+' '+e(t('results'))+'</span>',t)+(items.length?list(items,kind,t):empty('No results found','Try adjusting your search or filters.',t))+'</section>';
+ return header(global?'Search Results':hasAsset?'Asset Library':'Project Archive',global?'':hasAsset?'Browse the shared asset catalogue.':'Browse ongoing and past MAXIMUM projects.',t,global?'':hasAsset?addAsset:addProject)+
+ (global?searchForm(query,t,'results-search')+'<div class="scopes" role="group" aria-label="'+e(t('Global search'))+'">'+['All','Digital Assets','Physical Assets','Projects'].map(s=>'<button type="button" class="btn '+(scope===s?'selected':'')+'" aria-pressed="'+(scope===s)+'" data-action="scope" data-scope="'+e(s)+'">'+e(t(s))+'</button>').join('')+'</div>':'')+
+ '<div class="browse"><aside class="card filter-panel"><div class="row spread"><h2>'+e(t('Filters'))+'</h2>'+clear+'</div>'+filters(db,f,t,hasAsset,hasProject)+'</aside><div class="browse-main"><div class="toolbar">'+
+ (!global?'<form data-local class="local-search">'+icon('search',17)+'<input name="local" value="'+e(f.local)+'" aria-label="'+e(t('Search'))+'" placeholder="'+e(t(hasAsset?'Search assets.':'Search projects.'))+'"></form><span class="muted result-count">'+single.length+' '+e(t('results'))+'</span>':'')+
+ select('sort','Sort by',sortOptions,activeSort,t)+' '+(!global&&hasAsset?'<div class="view-toggle">'+['grid','list'].map(v=>'<button class="icon-btn '+(v===view?'selected':'')+'" aria-pressed="'+(v===view)+'" title="'+e(t(v==='grid'?'Grid':'List'))+'" aria-label="'+e(t(v==='grid'?'Grid':'List'))+'" data-action="view" data-view="'+v+'">'+icon(v)+'</button>').join('')+'</div>':'')+'</div>'+
+ (global?(hasAsset?group(assets,'asset'):'')+(hasProject?group(projects,'project'):''):single.length?list(single,hasAsset?'asset':'project',t,hasAsset?view:'grid'):empty(hasAsset&&!db.assets.length?'No assets have been added yet.':hasProject?'No projects found.':'No results found','Try adjusting your search or filters.',t,hasAsset?addAsset:addProject))+'</div></div>';
+}
+const facts=(entries,t)=>'<dl class="facts">'+entries.filter(([,v])=>v!==''&&v!=null).map(([label,v])=>'<div><dt>'+e(t(label))+'</dt><dd>'+e(v)+'</dd></div>').join('')+'</dl>';
+const drivePlaceholder='https://drive.google.com/drive/';
+const driveFile=(label,value,t)=>external(label,safeLink(value)||drivePlaceholder,t);
+const external=(label,value,t)=>{const href=safeLink(value);return href?'<a class="btn" href="'+e(href)+'" target="_blank" rel="noopener noreferrer">'+icon('link',16)+e(t(label))+'</a>':value?'<p>'+e(value)+'</p>':''};
+const tags=items=>items.map(k=>'<span class="tag">'+e(k)+'</span>').join(' ');
+const detailSection=(name,content,t)=>'<section class="card panel detail-panel"><h2>'+e(t(name))+'</h2>'+content+'</section>';
+function detail(x,kind,user,db,t,lang,index,editor=''){
+ const asset=kind==='asset';
+ const controls=editor?'':(may(user,kind,'save',x)?btn('Edit','edit',t,'edit','primary'):'')+(may(user,kind,x.archivedAt?'restore':'archive',x)?btn(x.archivedAt?'Restore':'Archive',x.archivedAt?'restore':'archive',t,'archive'):'')+(may(user,kind,'delete',x)?btn('Delete permanently','delete',t,'','danger'):'')+(asset?bookButton(x,t):'');
+ const top='<a class="breadcrumb" href="#/'+(asset?'assets':'projects')+'">'+icon('left',14)+e(t(asset?'Asset Library':'Project Archive'))+'</a><div class="page-heading"><div><div class="eyebrow">'+e(x.code)+'</div><h1>'+e(x.name)+'</h1><div class="detail-tags">'+badge(asset?x.nature:x.status,t)+badge(x.archivedAt?'Archived':'',t)+'</div></div><div class="row wrap">'+controls+'</div></div>';
+ if(editor)return top+editor;
+ const items=[x.images[x.cover],...x.images.filter((_,i)=>i!==x.cover)].filter(Boolean), media=gallery(items,index,t);
+ const timestamps=[['Date Added',safeDate(x.createdAt,lang)],['Last Updated',safeDate(x.updatedAt,lang)]];
+ if(asset){
+   const related=db.relations.filter(r=>r.assetId===x.id).map(r=>db.projects.find(p=>p.id===r.projectId)).filter(p=>p&&!p.archivedAt);
+   return top+'<div class="detail-overview">'+media+detailSection('Overview',facts([['Category',t(x.category)],['Subcategory',x.subcategory],['Source Division',x.division],...timestamps],t)+(x.description?'<p>'+e(x.description)+'</p>':'')+tags(x.keywords),t)+'</div><div class="detail-overview">'+detailSection('Specifications',facts([['Asset Nature',t(x.nature)],['Dimensions',x.dimensions],['Material',x.material],['Technical Specifications',x.specs],['File Format',x.format]],t),t)+detailSection('Availability & Files',facts([...(x.nature==='Physical'?[['Total Quantity',x.total],['Available Quantity',x.available],['Unavailable Quantity',x.total-x.available],['Availability',t(inventory(x))]]:[]),['Realization Status',x.realization?t(x.realization):'']],t)+driveFile('Google Drive Link',x.link,t),t)+'</div>'+(related.length?detailSection('Related Projects',list(related,'project',t),t):'');
+ }
+ const linked=db.relations.filter(r=>r.projectId===x.id).map(r=>db.assets.find(a=>a.id===r.assetId)).filter(Boolean);
+ return top+'<div class="detail-overview">'+detailSection('Project Gallery',media,t)+detailSection('Overview',facts([['Client / Brand',x.client],['Project Status',t(x.status)],['Venue',x.venue],['Event Date',safeDate(x.eventDate,lang)],['Project PIC',x.pic],...timestamps],t)+(x.description?'<p>'+e(x.description)+'</p>':'')+tags(x.keywords),t)+'</div>'+
+ detailSection('Project Documents','<div class="row wrap">'+docs.map(label=>driveFile(label,x.documents?.[label],t)).join('')+'</div>',t)+detailSection('Assets Used',linked.length?list(linked,'asset',t):'<p class="muted">-</p>',t)+
+ (x.custom.length?detailSection('Custom Project Assets','<div class="custom-grid">'+x.custom.map(a=>'<article class="card panel">'+(a.images.length?'<div class="custom-images">'+a.images.map(src=>image(src,a.name)).join('')+'</div>':'')+'<h3>'+e(a.name)+'</h3>'+facts([['Category',a.category],['Description',a.description],['Dimensions',a.dimensions],['Technical Specifications',a.specs],['File Format',a.format]],t)+driveFile('Google Drive Link',a.link,t)+'</article>').join('')+'</div>',t):'');
+}
+const account=(user,t)=>header('My Account','',t)+'<section class="card panel account-card">'+avatar(user)+facts([['Full Name',user.fullName],['Division',user.division],['Email',user.email]],t)+'</section>';
+
+return {searchForm,dashboard,browse,detail,account};
+})();
+modules["forms"]=(()=>{
+const {categories, divisions, statuses, realizations, docs, inventory, may}=modules["model"];
+const {e,icon,field,select,btn,navBtn,image,header}=modules["ui"];
+const blankAsset={name:'',category:'Furniture',subcategory:'',nature:'Digital',division:'Set & Stage',images:[],cover:0,keywords:[]};
+const blankProject={name:'',status:'Pitching',images:[],cover:0,keywords:[],documents:{},custom:[],linked:[]};
+const draftFor=(kind,record,user,db)=>record?{...structuredClone(record),...(kind==='project'?{linked:db.relations.filter(r=>r.projectId===record.id).map(r=>r.assetId)}:{})}:kind==='asset'?{...structuredClone(blankAsset),division:user.role==='admin'?divisions[0]:user.division}:structuredClone(blankProject);
+function imageEditor(items,cover,t,target) {
+  return '<div class="upload"><label class="drop-zone">'+icon('image',24)+'<strong>'+e(t('Add images'))+'</strong><small>JPG, JPEG, PNG</small><input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple data-upload="'+target+'"></label><div class="upload-items">'+items.map((src,i)=>'<div class="upload-tile">'+image(src)+(i===cover?'<span class="badge">'+e(t('Cover'))+'</span>':'')+'<div class="tile-actions">'+[['cover','Set cover','image'],['earlier','Move earlier','left'],['later','Move later','right'],['remove','Remove','close']].filter(([k])=>k==='cover'?i!==cover:k==='earlier'?i>0:k==='later'?i+1<items.length:true).map(([a,label,ic])=>'<button class="icon-btn" type="button" data-action="image-'+a+'" data-target="'+target+'" data-index="'+i+'" title="'+e(t(label))+'" aria-label="'+e(t(label))+'">'+icon(ic,15)+'</button>').join('')+'</div></div>').join('')+'</div></div>';
+}
+const section=(label,body,t)=>'<section class="form-section card"><h2>'+e(t(label))+'</h2>'+body+'</section>';
+function formPage(kind,d,user,db,t) {
+ if(!may(user,kind,'save',d)) return header('You do not have permission for this action','',t);
+ const asset=kind==='asset';
+ let body=field('name',asset?'Asset Name':'Project Name',d.name,t,{required:true});
+ if(asset){
+   const subcats=db.subcategories.filter(x=>x.category===d.category).map(x=>x.name);
+   body+='<div class="fields">'+select('category','Category',Object.keys(categories),d.category,t)+
+     '<div>'+field('subcategory','Subcategory',d.subcategory,t,{required:true,extra:'list="subcategories" autocomplete="off"'})+
+     '<datalist id="subcategories">'+subcats.map(s=>'<option value="'+e(s)+'"></option>').join('')+'</datalist>'+btn('Add New Subcategory','new-subcategory',t,'plus','mini')+'</div>'+
+     (user.role==='admin'?select('division','Source Division',divisions,d.division,t):field('division','Source Division',user.division,t,{extra:'readonly'}))+
+     select('nature','Asset Nature',['Digital','Physical'],d.nature,t)+
+     (d.category==='Production'?select('realization','Realization Status',[['','Choose an option'],...realizations],d.realization,t,'required'):'')+'</div>';
+ } else {
+   body+='<div class="fields">'+select('status','Project Status',statuses,d.status,t)+field('client','Client / Brand',d.client,t)+field('venue','Venue',d.venue,t)+field('eventDate','Event Date',d.eventDate,t,{type:'date'})+field('pic','Project PIC',d.pic,t)+'</div>';
+ }
+ body+=field('description','Description',d.description,t,{multi:true})+field('keywords','Keywords',d.keywords.join(', '),t);
+ let sections=section('Overview',body,t)+section(asset?'Preview Images':'Project Gallery',imageEditor(d.images,d.cover,t,'main'),t);
+ if(asset){
+   sections+=section('Specifications','<div class="fields">'+field('dimensions','Dimensions',d.dimensions,t)+field('material','Material',d.material,t)+field('format','File Format',d.format,t)+'</div>'+field('specs','Technical Specifications',d.specs,t,{multi:true}),t);
+   sections+=section('Availability & Files',(d.nature==='Physical'?'<div class="fields">'+field('total','Total Quantity',d.total,t,{type:'number',required:true,extra:'min="0" step="1"'})+field('available','Available Quantity',d.available,t,{type:'number',required:true,extra:'min="0" step="1"'})+'</div><label class="check"><input type="checkbox" name="unavailable" '+(d.unavailable?'checked':'')+'>'+e(t('Temporarily unavailable'))+'</label><p class="muted" id="inventory-preview">'+inventorySummary(d,t)+'</p>':'')+field('link','Google Drive Link',d.link,t),t);
+ } else {
+   sections+=section('Project Documents','<div class="fields">'+docs.map((label,i)=>field('doc-'+i,label,d.documents[label],t)).join('')+'</div>',t);
+   sections+=section('Assets Used',field('assetFind','Search assets…',d.assetFind,t,{extra:'autocomplete="off"'})+'<div id="link-picker">'+assetPicker(d,db,t)+'</div>',t);
+   sections+=section('Custom Project Assets',d.custom.map((x,i)=>'<article class="custom"><div class="row spread"><h3>'+e(x.name||t('Custom Project Assets'))+'</h3><button type="button" class="icon-btn" data-action="remove-custom" data-index="'+i+'" aria-label="'+e(t('Remove'))+'">'+icon('close')+'</button></div><div class="fields">'+[['name','Asset Name'],['category','Category'],['description','Description'],['dimensions','Dimensions'],['specs','Technical Specifications'],['format','File Format'],['link','Google Drive Link']].map(([key,label])=>field('custom-'+i+'-'+key,label,x[key],t,{required:key==='name'})).join('')+'</div>'+imageEditor(x.images,x.cover,t,String(i))+'</article>').join('')+btn('Add custom asset','add-custom',t,'plus'),t);
+ }
+ return (d.id?'':header(asset?'Add New Asset':'Add New Project','',t))+'<form id="record-form" data-kind="'+kind+'">'+sections+'<p class="error" id="form-error" role="alert"></p><div class="form-actions">'+(d.id?btn('Cancel','cancel-edit',t):navBtn('Cancel',asset?'#/assets':'#/projects',t))+'<button type="submit" class="btn primary">'+e(t(d.id?'Save changes':'Publish'))+'</button></div></form>';
+}
+const inventorySummary=(d,t)=>Number.isInteger(d.total)&&Number.isInteger(d.available)&&d.available<=d.total&&d.available>=0?e(t('Unavailable Quantity'))+' · '+(d.total-d.available)+' — '+e(t(inventory(d))):'';
+function assetPicker(d,db,t){
+  const terms=(d.assetFind||'').toLowerCase().trim();
+  return '<div class="picker">'+db.assets.filter(x=>d.linked.includes(x.id)||(!x.archivedAt&&[x.name,x.code,x.category].join(' ').toLowerCase().includes(terms))).map(x=>'<label class="check"><input type="checkbox" name="linked" value="'+e(x.id)+'" '+(d.linked.includes(x.id)?'checked':'')+'><span><strong>'+e(x.name)+'</strong><small>'+e(x.code)+'</small></span></label>').join('')+'</div>';
+}
+function syncDraft(form,d) {
+ const data=new FormData(form);
+ const keys=['name','category','subcategory','division','nature','realization','dimensions','material','format','specs','link','status','client','venue','pic','eventDate','description','assetFind'];
+ for(const key of keys) if(data.has(key)) d[key]=data.get(key);
+ d.keywords=String(data.get('keywords')||'').split(',').map(s=>s.trim()).filter(Boolean);
+ for(const key of ['total','available']) if(data.has(key)) d[key]=data.get(key)===''?NaN:Number(data.get(key));
+ if(d.nature==='Physical') d.unavailable=data.has('unavailable');
+ if(d.documents) docs.forEach((label,i)=>{d.documents[label]=String(data.get('doc-'+i)||'');});
+ for(const [i,x] of (d.custom||[]).entries()) for(const key of ['name','category','description','dimensions','specs','format','link']) x[key]=String(data.get('custom-'+i+'-'+key)||'');
+}
+async function loadImages(files) {
+  if([...files].some(file=>!['image/jpeg','image/png'].includes(file.type)&&!/\.(jpe?g|png)$/i.test(file.name))) throw Error('Use JPG or PNG images');
+  return Promise.all([...files].map(async file=>{
+    const bitmap=await createImageBitmap(file);
+    const ratio=Math.min(1,1400/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+    return canvas.toDataURL('image/webp',.87);
+  }));
+}
+
+return {draftFor,imageEditor,formPage,inventorySummary,assetPicker,syncDraft,loadImages};
+})();
+await (async()=>{
+const {users, may, database, readStore, writeStore}=modules["model"];
+const {e,icon,translate,logo,brand,avatar,btn,empty,header}=modules["ui"];
+const {dashboard,browse,detail,account,searchForm}=modules["views"];
+const {draftFor,formPage,syncDraft,loadImages,inventorySummary,assetPicker}=modules["forms"];
+const {libraryUrl, bookingNotices}=modules["booking"];
+const {bookingPage, newBooking, readBookingForm, bookingItem, bookingPayload, bookingAssetLabel, pickBookingDate, slideMonth}=modules["booking-view"];
+const root=document.querySelector('#root'), dialog=document.querySelector('#dialog'), toast=document.querySelector('#toast');
+const nav=[['Dashboard','dashboard','home'],['Asset Library','assets','layers'],['Project Archive','projects','folder'],['Asset Booking','booking','box'],['Add New Asset','asset/new','plus'],['Add New Project','project/new','plus'],['My Account','account','user'],['Settings','settings','settings']];
+let lang=localStorage.getItem('mxm-lang')||'en', user=users.find(x=>x.id===localStorage.getItem('mxm-user'));
+const compactLayout=matchMedia('(max-width: 900px)');
+let mobileNavOpen=false;
+let collapsed=localStorage.getItem('mxm-collapsed')==='true', view=localStorage.getItem('mxm-view')||'grid';
+let db,connection,routeKey='',filters={},draft=null,galleryIndex=0,timer,draftKey='',uploading=false, bookingDraft;
+const t=k=>translate(lang,k);
+const loc=()=>{
+ const [path,search='']=location.hash.replace(/^#\/?/,'').split('?');
+ const [page='dashboard',id]=path.split('/');
+ return {page:page||'dashboard',id,query:new URLSearchParams(search)};
+};
+function notify(message,isError=false) {
+ clearTimeout(timer);
+ toast.innerHTML='<div class="notification '+(isError?'error':'')+'">'+e(t(message))+'</div>';
+ timer=setTimeout(()=>toast.innerHTML='',4300);
+}
+const language=()=>'<button type="button" class="icon-btn lang" data-action="language" aria-label="'+e(t('Language'))+'">'+icon('globe',17)+'<strong>'+lang.toUpperCase()+'</strong></button>';
+function accountButtons(){
+ return users.map(x=>'<button type="button" class="account-option" data-action="sign-in" data-user="'+x.id+'">'+avatar(x)+'<span><strong>'+e(x.fullName)+'</strong><small>'+e(x.division)+'</small></span>'+(x.id===user?.id?'<span aria-hidden="true">✓</span>':'')+'</button>').join('');
+}
+function login(){
+ return '<div class="login"><section class="login-brand"><div class="login-head">'+logo+'</div><div class="login-copy"><div class="eyebrow">'+e(t('Internal workspace'))+'</div><h1>MXM<br>ONE<span>.</span></h1><p>'+e(t('Digital asset and project management'))+'</p></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="sculpture">'+Array.from({length:9},(_,i)=>[0,1,2,4,5,6,8].includes(i)?'<i></i>':'<b></b>').join('')+'</div></div><div class="maximum">'+brand+'<span><strong>MAXIMUM</strong><small>THE ULTIMATE</small></span></div></section><section class="login-controls"><div class="login-lang">'+language()+'</div><div class="login-panel"><h2>'+e(t('Choose a demo account'))+'</h2><button type="button" class="btn primary login-primary" data-action="sign-in" data-user="0">'+e(t('Continue as Master Admin'))+'</button><div class="accounts">'+accountButtons()+'</div></div></section></div>';
+}
+function shell(page,id,body){
+ const {query}=loc();
+ const nature=query.get('nature');
+ const notices=bookingNotices(db,user), unread=notices.filter(notice=>notice.unread).length;
+ const bell='<details class="notification-bell"><summary class="icon-btn" aria-label="'+e(t('Notifications'))+'">'+icon('bell')+(unread?'<b>'+unread+'</b>':'')+'</summary><div class="notification-popover card">'+(notices.length?notices.map(notice=>'<button type="button" class="notice-link '+(notice.unread?'unread':'')+'" data-action="open-notice" data-id="'+e(notice.id)+'"><strong>'+e(t(notice.message))+'</strong><small>'+e(bookingAssetLabel(db.assets.find(asset=>asset.id===notice.item.assetId),notice.item)+(notice.id.endsWith(':sent')?' · '+t(notice.item.status==='Reserved'?'Awaiting approval':notice.item.status):''))+'</small></button>').join(''):'<p>'+e(t('No notifications yet'))+'</p>')+'</div></details>';
+ const libraryTree=[['','All Assets'],['Physical','Physical Assets'],['Digital','Digital Assets']].map(([type,label])=>'<a href="'+(type?libraryUrl({nature:type}):'#/assets')+'" '+(page==='assets'&&(nature||'')===type?'aria-current="page"':'')+'>'+e(t(label))+'</a>').join('');
+ function navItems(start,end){return nav.slice(start,end).map(([title,path,ic])=>{
+   const active=path===(id==='new'?page+'/new':page)||page==='asset'&&id!=='new'&&path==='assets'||page==='project'&&id!=='new'&&path==='projects';
+   if(path==='assets') return '<details class="nav-library" '+(active?'open':'')+'><summary class="nav-link '+(active?'active':'')+'" title="'+e(t(title))+'">'+icon(ic,18)+'<span>'+e(t(title))+'</span>'+icon('chevron',14)+'</summary><div class="nav-tree">'+libraryTree+'</div></details>';
+   return '<a href="#/'+path+'" class="nav-link '+(active?'active':'')+'" title="'+e(t(title))+'" '+(active?'aria-current="page"':'')+'>'+icon(ic,18)+'<span>'+e(t(title))+'</span></a>';
+ }).join('');}
+ return '<div class="app '+(collapsed?'collapsed':'')+(mobileNavOpen?' mobile-nav-open':'')+'"><button class="nav-backdrop" type="button" data-action="close-sidebar" tabindex="-1" aria-label="'+e(t('Close menu'))+'"></button><aside class="sidebar" id="workspace-sidebar"><a class="sidebar-brand" href="#/dashboard">'+logo+'</a><nav><div class="nav-group"><p>'+e(t('Workspace'))+'</p>'+navItems(0,4)+'</div><div class="nav-group"><p>'+e(t('Management'))+'</p>'+navItems(4,6)+'</div><div class="nav-group"><p>'+e(t('Account'))+'</p>'+navItems(6,8)+'</div></nav><a class="sidebar-footer" href="#/dashboard">'+brand+'<span><strong>MAXIMUM</strong><small>THE ULTIMATE</small></span></a></aside><div class="workspace"><header class="topbar"><div class="row"><button type="button" class="icon-btn sidebar-toggle" data-action="sidebar" aria-controls="workspace-sidebar" aria-expanded="'+(compactLayout.matches?mobileNavOpen:!collapsed)+'" title="'+e(t((compactLayout.matches?!mobileNavOpen:collapsed)?'Expand sidebar':'Collapse sidebar'))+'" aria-label="'+e(t((compactLayout.matches?!mobileNavOpen:collapsed)?'Expand sidebar':'Collapse sidebar'))+'">'+icon('menu')+'</button><span class="top-label">MXM ONE <b>/</b> '+e(t(nav.find(([,p])=>p===(id==='new'?page+'/new':page))?.[0]||(page==='search'?'Search Results':page==='asset'?'Asset Library':'Project Archive')))+'</span></div><div class="header-tools">'+searchForm('',t,'header-search')+language()+bell+'<details class="profile"><summary aria-label="'+e(t('Profile'))+'">'+avatar(user)+'<span>'+e(user.fullName)+'</span>'+icon('chevron',14)+'</summary><div class="profile-menu card"><div class="profile-info">'+avatar(user)+'<span><strong>'+e(user.fullName)+'</strong><small>'+e(user.division)+'</small><small>'+e(user.email)+'</small></span></div><h3>'+e(t('Switch account'))+'</h3>'+accountButtons()+'<div class="profile-actions"><a href="#/account" class="btn">'+e(t('My Account'))+'</a>'+btn('Sign out','sign-out',t)+'</div></div></details></div></header><main id="main">'+body+'</main></div></div>';
+}
+function render(){
+ document.documentElement.lang=lang;
+ if(!db){root.innerHTML='<div class="skeleton" aria-label="'+e(t('Loading'))+'"></div>';return;}
+ root.setAttribute('aria-busy','false');
+ if(!user){root.innerHTML=login();return;}
+ const {page,id,query}=loc(), nextRoute=page+'/'+(id||'')+'?'+query;
+ if(routeKey!==nextRoute){
+   routeKey=nextRoute; mobileNavOpen=false; galleryIndex=0; draft=null;draftKey='';filters=Object.fromEntries(['category','nature','division'].map(key=>[key,query.get(key)||'']));
+   bookingDraft=page==='booking'?newBooking(query.get('asset')||''):null;
+   window.scrollTo(0,0);
+ }
+ let body='';
+ if(page==='asset'||page==='project'){
+   const records=page==='asset'?db.assets:db.projects;
+   if(id==='new'){
+     if(draftKey!=='new'){draft=draftFor(page,null,user,db);draftKey='new';}
+     body=formPage(page,draft,user,db,t);
+   } else{
+     const record=records.find(x=>x.id===id);
+     body=record?detail(record,page,user,db,t,lang,galleryIndex,draft?formPage(page,draft,user,db,t):''):empty('Record not found','',t);
+   }
+ } else if(['assets','projects','search'].includes(page)){
+   const scope=query.get('scope')||'All';
+   body=browse(db,user,page,filters,query.get('q')||'',scope,view,t);
+ } else if(page==='booking') body=bookingPage(db,user,bookingDraft,t,query.get('tab')||'new',query.get('item')||'');
+ else if(page==='account') body=account(user,t);
+ else if(page==='settings') body=header('Settings','',t)+'<section class="card panel"><h2>'+e(t('Language'))+'</h2><div class="row">'+['en','id'].map(x=>'<button data-action="set-language" data-lang="'+x+'" class="btn '+(lang===x?'selected':'')+'">'+e(t(x==='en'?'English':'Bahasa Indonesia'))+'</button>').join('')+'</div></section>';
+ else body=dashboard(db,user,t);
+ root.innerHTML=shell(page,id,body);
+ const target=page==='booking'&&query.get('item')?document.getElementById('booking-line-'+query.get('item')):null;
+ if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});}
+}
+function renderFocused(name,start,end) {
+ render();
+ const next=root.querySelector('[name="'+CSS.escape(name)+'"]');
+ if(next){next.focus();if(start!==null&&typeof next.setSelectionRange==='function')next.setSelectionRange(start,end);}
+}
+const persistAccount=(next)=>{user=next;draft=null;draftKey='';if(next)localStorage.setItem('mxm-user',next.id);else localStorage.removeItem('mxm-user');location.hash='#/dashboard';render();};
+function setLanguage(next){const form=document.querySelector('#record-form');if(form&&draft)syncDraft(form,draft);lang=next;localStorage.setItem('mxm-lang',lang);render();}
+async function commit(kind,action,input){
+ const result=await writeStore(connection,user,kind,action,input);db=result.next;return result;
+}
+function confirmAction(action,kind,id) {
+ const label=action==='delete'?'Delete permanently':'Archive';
+ dialog.innerHTML='<form method="dialog"><h2>'+e(t(label))+'</h2><p>'+e(t(action==='delete'?'This action permanently removes the record and its links.':'This record will be hidden from the default view.'))+'</p><div class="row"><button class="btn" value="cancel">'+e(t('Cancel'))+'</button><button class="btn '+(action==='delete'?'danger':'primary')+'" value="confirm">'+e(t(label))+'</button></div></form>';
+ dialog.returnValue='';
+ dialog.addEventListener('close',async()=>{
+   if(dialog.returnValue!=='confirm')return;
+   try{
+     await commit(kind,action,{id});
+     if(action==='delete')location.hash=kind==='asset'?'#/assets':'#/projects';
+     render();notify(action==='delete'?'Record deleted':'Record archived');
+   }catch(error){notify(error.message,true);}
+ },{once:true});
+ dialog.showModal();
+}
+root.addEventListener('click',async event=>{
+ const control=event.target.closest('[data-action]');
+ if(!control){
+   if(mobileNavOpen&&event.target.closest('.sidebar a')){mobileNavOpen=false;root.querySelector('.app')?.classList.remove('mobile-nav-open');root.querySelector('.sidebar-toggle')?.setAttribute('aria-expanded','false');}
+   return;
+ }
+ const {action}=control.dataset,{page,id,query}=loc();
+ const form=document.querySelector('#record-form');
+ if(form&&draft)syncDraft(form,draft);
+ if(action==='sign-in'){persistAccount(users.find(x=>x.id===control.dataset.user));return;}
+ if(action==='sign-out'){persistAccount(null);return;}
+ if(action==='language'||action==='set-language'){setLanguage(control.dataset.lang||(lang==='en'?'id':'en'));return;}
+ if(action==='sidebar'||action==='close-sidebar'){
+   if(compactLayout.matches){
+     mobileNavOpen=action==='sidebar'&&!mobileNavOpen;
+     root.querySelector('.app')?.classList.toggle('mobile-nav-open',mobileNavOpen);
+     root.querySelector('.sidebar-toggle')?.setAttribute('aria-expanded',String(mobileNavOpen));
+     if(mobileNavOpen)root.querySelector('.sidebar-brand')?.focus();
+     else root.querySelector('.sidebar-toggle')?.focus();
+   }else{collapsed=!collapsed;localStorage.setItem('mxm-collapsed',String(collapsed));render();}
+   return;
+ }
+ if(action==='view'){view=control.dataset.view;localStorage.setItem('mxm-view',view);render();return;}
+ if(action==='clear-filters'){filters=page==='assets'&&query.get('division')?{division:query.get('division')}:{};render();return;}
+ if(action==='open-notice'){
+   const notice=bookingNotices(db,user).find(record=>record.id===control.dataset.id);
+   if(!notice)return;
+   try{await commit('booking','read',{id:notice.id});
+     location.hash='#/booking?'+new URLSearchParams({tab:notice.tab,item:notice.item.id});render();
+   }catch(error){notify(error.message,true);}return;
+ }
+ if(action.startsWith('booking-')&&bookingDraft){
+   const form=root.querySelector('#booking-form');
+   if(form)readBookingForm(form,bookingDraft);
+   const index=Number(control.dataset.index), item=bookingDraft.items[index];
+   if(action==='booking-add')bookingDraft.items.push(bookingItem());
+   if(action==='booking-remove')bookingDraft.items.splice(index,1);
+   if(action==='booking-date')pickBookingDate(item,control.dataset.date);
+   if(['booking-prev','booking-next'].includes(action))item.month=slideMonth(item.month,action==='booking-prev'?-1:1);
+   if(['booking-approve','booking-decline'].includes(action)){
+     control.disabled=true;
+     try{await commit('booking',action.slice(8),{id:control.dataset.id});notify(action==='booking-approve'?'Booking approved':'Booking declined');}
+     catch(error){notify(error.message,true);}
+   }
+   render();
+   if(action==='booking-date')root.querySelector('[data-action="booking-date"][data-index="'+index+'"][data-date="'+control.dataset.date+'"]')?.focus();
+   return;
+ }
+ if(action==='scope'){query.set('scope',control.dataset.scope);location.hash='#/search?'+query;return;}
+ const record=(page==='asset'?db.assets:db.projects).find(x=>x.id===id);
+ if(action==='edit'&&record&&may(user,page,'save',record)){draft=draftFor(page,record,user,db);draftKey=id;render();return;}
+ if(action==='cancel-edit'){draft=null;draftKey='';render();return;}
+ if(['archive','delete','restore'].includes(action)&&record){
+   if(!may(user,page,action,record)){notify('You do not have permission for this action',true);return;}
+   if(action==='restore'){try{await commit(page,action,{id});render();notify('Record restored');}catch(error){notify(error.message,true);}}else confirmAction(action,page,id);
+   return;
+ }
+ if(action.startsWith('gallery-')&&record?.images.length){
+   const length=record.images.length;
+   galleryIndex=action==='gallery-index'?Number(control.dataset.index):(galleryIndex+(action==='gallery-next'?1:-1)+length)%length;render();return;
+ }
+ if(!draft)return;
+ if(action==='new-subcategory'){
+   const input=form.elements.subcategory;input.value='';input.placeholder=t('New subcategory');input.focus();draft.subcategory='';return;
+ }
+ if(action==='add-custom'){draft.custom.push({id:crypto.randomUUID(),name:'',images:[],cover:0});render();return;}
+ if(action==='remove-custom'){draft.custom.splice(Number(control.dataset.index),1);render();return;}
+ if(action.startsWith('image-')){
+   const target=control.dataset.target==='main'?draft:draft.custom[Number(control.dataset.target)];
+   const i=Number(control.dataset.index),cover=target.images[target.cover];
+   if(action==='image-cover')target.cover=i;
+   else{
+     if(action==='image-remove')target.images.splice(i,1);
+     else{const j=i+(action==='image-earlier'?-1:1);[target.images[i],target.images[j]]=[target.images[j],target.images[i]];}
+     target.cover=Math.max(0,target.images.indexOf(cover));
+   }
+   render();
+ }
+});
+root.addEventListener('input',event=>{
+ const input=event.target;
+ if(input.closest('[data-local]')){filters.local=input.value;renderFocused(input.name,input.selectionStart,input.selectionEnd);}
+ if(input.closest('#filters')&&input.name==='keywords'){filters.keywords=input.value;renderFocused(input.name,input.selectionStart,input.selectionEnd);}
+ const form=input.closest('#record-form');
+ if(form&&draft){
+   if(input.name==='assetFind'){draft.assetFind=input.value;root.querySelector('#link-picker').innerHTML=assetPicker(draft,db,t);}
+   if(['total','available'].includes(input.name)){syncDraft(form,draft);root.querySelector('#inventory-preview').innerHTML=inventorySummary(draft,t);}
+ }
+});
+root.addEventListener('change',async event=>{
+ const input=event.target;
+ if(bookingDraft&&input.closest('#booking-form')){
+   readBookingForm(input.form,bookingDraft);
+   if(/^(assetId|startTime|endTime)-/.test(input.name))renderFocused(input.name,null,null);
+   return;
+ }
+ if(input.closest('#filters')||input.name==='sort'){
+   filters[input.name]=input.type==='checkbox'?input.checked:input.value;
+   if(input.name==='category')filters.subcategory='';
+   renderFocused(input.name,null,null);return;
+ }
+ const form=input.closest('#record-form');
+ if(!form||!draft)return;
+ syncDraft(form,draft);
+ if(input.name==='linked'){draft.linked=input.checked?[...new Set([...draft.linked,input.value])]:draft.linked.filter(id=>id!==input.value);return;}
+ if(['category','nature','unavailable'].includes(input.name)){
+   if(input.name==='category'){draft.subcategory='';draft.realization='';}
+   render();return;
+ }
+ if(input.dataset.upload&&input.files.length){
+   const activeDraft=draft, target=input.dataset.upload==='main'?draft:draft.custom[Number(input.dataset.upload)];
+   uploading=true;
+   try{const images=await loadImages(input.files);if(draft===activeDraft){target.images.push(...images);render();}}
+   catch(error){notify(error.message,true);}
+   finally{uploading=false;}
+ }
+});
+root.addEventListener('submit',async event=>{
+ const form=event.target;event.preventDefault();
+ if(form.matches('[data-global]')){
+   const query=new FormData(form).get('q').trim();
+   if(query)location.hash='#/search?'+new URLSearchParams({q:query});
+   return;
+ }
+ if(form.id==='booking-form'){
+   readBookingForm(form,bookingDraft);
+   const submit=form.querySelector('[type=submit]');submit.disabled=true;
+   try{
+     await commit('booking','submit',bookingPayload(bookingDraft));
+     location.hash='#/booking?tab=requests';
+     render();notify('Booking request submitted');
+   }catch(error){form.querySelector('#booking-error').textContent=t(error.message);submit.disabled=false;}
+   return;
+ }
+ if(form.id!=='record-form'||!draft||uploading)return;
+ syncDraft(form,draft);
+ const kind=form.dataset.kind, existing=!!draft.id, submit=form.querySelector('[type=submit]');
+ submit.disabled=true;
+ try{
+   const result=await commit(kind,'save',draft);draft=null;draftKey='';
+   location.hash='#/'+kind+'/'+result.id;render();
+   notify(existing?'Changes saved':kind==='asset'?'Asset published successfully':'Project added successfully');
+ }catch(error){form.querySelector('#form-error').textContent=t(error.message);submit.disabled=false;}
+});
+root.addEventListener('invalid',event=>{
+ const form=event.target.closest('#record-form');
+ if(form)form.querySelector('#form-error').textContent=t(form.dataset.kind==='asset'?'Complete the required asset fields':'Enter a name');
+},true);
+window.addEventListener('hashchange',render);
+compactLayout.addEventListener('change',()=>{
+ mobileNavOpen=false;
+ root.querySelector('.app')?.classList.remove('mobile-nav-open');
+ root.querySelector('.sidebar-toggle')?.setAttribute('aria-expanded',String(!compactLayout.matches&&!collapsed));
+});
+window.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&mobileNavOpen)root.querySelector('.nav-backdrop')?.click();
+});
+window.addEventListener('focus',async()=>{if(connection&&!draft&&!bookingDraft){db=await readStore(connection);render();}});
+try{connection=await database();db=await readStore(connection);render();}
+catch(error){root.innerHTML=empty('Could not open the workspace storage','',t);console.error(error);}
+
+})();
+</script></body></html>
